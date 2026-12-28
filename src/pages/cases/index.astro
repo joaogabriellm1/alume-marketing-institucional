@@ -1,0 +1,362 @@
+---
+import SuccessStories from '@/components/sections/SuccessStories.astro';
+import SectionLabel from '@/components/sections/SectionLabel.astro';
+import { Image } from 'astro:assets';
+import BrandPageShell from '@/components/layout/BrandPageShell.astro';
+import BrandHero from '@/components/sections/BrandHero.astro';
+import Container from '@/components/layout/Container.astro';
+import brandImage from '@/assets/images/alume/cases-hero.webp';
+import { cases } from '@/data/cases';
+import caseProfile from '@/assets/images/alume/cases-callout.webp';
+import { Icon } from 'astro-icon/components';
+---
+
+<BrandPageShell
+    title="Cases | ALUME Marketing"
+    description="Projetos que mostram estratégia, criação e execução da ALUME."
+>
+    <BrandHero
+        image={brandImage}
+        title="Criatividade que ganha forma, presença e mercado."
+        titleLines={['Criatividade que', 'ganha forma,', 'presença e mercado.']}
+        mobileTitleLines={['Criatividade que', 'ganha forma,', 'presença e', 'mercado.']}
+        variant="cases"
+        titleBefore="Criatividade que ganha forma,"
+        titleAccent="presença e mercado"
+        description="Conheça projetos criados para marcas que precisavam se apresentar melhor, fortalecer a identidade e tirar boas ideias do papel."
+    />
+    <section id="conteudo" class="case-portfolio">
+        <Container class="case-container">
+            <SectionLabel
+                number="01"
+                title="Portfólio / Cases"
+                class="brand-kicker"
+                align="center"
+            />
+            <h2>
+                <em>Projetos</em> que nós fizemos
+            </h2>
+            <div class="case-gallery" id="case-gallery">
+                {cases.map((project) => (
+                    <article class="case-tile">
+                        <Image
+                            quality={90}
+                            widths={[320, 640, 960, 1280, 1920]}
+                            sizes="(max-width: 720px) 80vw, 33vw"
+                            src={project.image}
+                            alt={`Projeto ${project.name}`}
+                        />
+                        <div>
+                            <>
+                                <strong>{project.name}</strong>
+                                <span>{project.category}</span>
+                            </>
+                        </div>
+                        <Icon name="lucide:arrow-up-right" aria-hidden="true" />
+                    </article>
+                ))}
+            </div>
+            <button
+                class="case-more brand-button"
+                type="button"
+                aria-expanded="false"
+                aria-controls="case-gallery"
+            >
+                Ver portfólio completo <Icon name="lucide:chevron-right" aria-hidden="true" />
+            </button>
+        </Container>
+    </section>
+    <SuccessStories />
+    <Container class="case-container">
+        <section class="case-callout">
+            <Image
+                quality={90}
+                widths={[320, 640, 960, 1280, 1920]}
+                sizes="(max-width: 720px) max(92vw, 865px), 82vw"
+                src={caseProfile}
+                alt=""
+                class="section-artwork"
+            />
+            <div>
+                <h2>
+                    O design chama atenção.
+                    <br />
+                    <em>Estratégia sustenta a lembrança.</em>
+                </h2>
+                <p>
+                    Mais do que criar peças bonitas, a ALUME desenvolve comunicações pensadas para
+                    gerar presença, percepção e valor.
+                </p>
+                <a class="brand-button" href="https://wa.me/5534996829020">
+                    Falar pelo WhatsApp <Icon name="brand-whatsapp" aria-hidden="true" />
+                </a>
+            </div>
+        </section>
+    </Container>
+</BrandPageShell>
+<style>
+    .case-container {
+        width: var(--brand-content-width, 75%);
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+    .case-portfolio {
+        padding: clamp(75px, 7.8125vw, 150px) 0 0;
+        background: white;
+    }
+    .case-portfolio .brand-kicker {
+        justify-content: center;
+    }
+    .case-portfolio h2 {
+        margin: 40px 0;
+        text-align: center;
+        font:
+            700 clamp(54px, 4.6875vw, 90px)/1 var(--font-display),
+            sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+    .case-portfolio h2 em {
+        color: var(--color-brand-accent);
+        font-style: normal;
+    }
+    .case-gallery {
+        display: grid;
+        grid-template-columns: repeat(14, minmax(0, 1fr));
+        gap: 40px;
+    }
+    .case-tile {
+        position: relative;
+        min-width: 0;
+        height: clamp(230px, 18.22917vw, 350px);
+        overflow: hidden;
+        border-radius: 30px;
+        color: white;
+        text-decoration: none;
+        background: white;
+    }
+    .case-tile:nth-child(1),
+    .case-tile:nth-child(3) {
+        grid-column: span 5;
+    }
+    .case-tile:nth-child(2),
+    .case-tile:nth-child(4),
+    .case-tile:nth-child(6) {
+        grid-column: span 4;
+    }
+    .case-tile:nth-child(5) {
+        grid-column: span 6;
+    }
+    .case-tile img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        padding: 16px 6% 78px;
+        object-fit: contain;
+        transition: transform var(--motion-case) var(--motion-case-ease);
+    }
+    .case-tile::after {
+        position: absolute;
+        inset: 55% 0 0;
+        content: '';
+        background: linear-gradient(transparent, #070606df);
+    }
+    .case-tile:is(:hover, :focus-visible) img {
+        transform: scale(1.02);
+    }
+    .case-tile > div {
+        position: absolute;
+        z-index: 1;
+        left: 30px;
+        bottom: 25px;
+        display: grid;
+    }
+    .case-tile strong {
+        font-family: var(--font-sans);
+        font-weight: 800;
+        color: #f16b47;
+        font-size: 21px;
+        line-height: 1.1;
+    }
+    .case-tile span {
+        font-size: 16px;
+    }
+    .case-tile > svg {
+        position: absolute;
+        z-index: 1;
+        right: 20px;
+        bottom: 20px;
+        width: 24px;
+        height: 24px;
+        padding: 3px;
+        border: 1px solid;
+        border-radius: 50%;
+    }
+    .case-more {
+        display: none;
+    }
+    .case-callout {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        min-height: clamp(460px, 33.85417vw, 650px);
+        margin: clamp(75px, 7.8125vw, 150px) 0;
+        padding: 70px;
+        overflow: hidden;
+        border-radius: 50px;
+        background: #faf6f1;
+    }
+    .case-callout > img {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .case-callout > div {
+        max-width: 560px;
+    }
+    .case-callout h2 {
+        margin: 0;
+        font:
+            700 clamp(60px, 5.41667vw, 104px)/1 var(--font-display),
+            sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.025em;
+    }
+    .case-callout h2 em {
+        color: var(--color-brand-accent);
+        font-style: normal;
+    }
+    .case-callout p {
+        max-width: 650px;
+        line-height: 1.4;
+        margin: 30px 0;
+    }
+    @media (max-width: 1100px) and (min-width: 721px) {
+        .case-gallery {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+        .case-gallery .case-tile {
+            grid-column: auto;
+            height: auto;
+            aspect-ratio: 1.5;
+            border-radius: 24px;
+        }
+        .case-callout {
+            padding: 35px;
+        }
+        .case-callout > div {
+            max-width: 60%;
+        }
+        .case-callout h2 {
+            font-size: 56px;
+        }
+    }
+    @media (max-width: 720px) {
+        .case-container {
+            width: 92%;
+        }
+        .case-portfolio {
+            padding-top: 75px;
+        }
+        .case-portfolio h2 {
+            font-size: 48px;
+            margin: 30px 0;
+        }
+        .case-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            width: 84%;
+            margin-inline: auto;
+        }
+        .case-tile {
+            flex: none;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1.5;
+            border-radius: 18px;
+        }
+        .case-tile:nth-child(4) {
+            order: 3;
+        }
+        .case-tile:nth-child(5) {
+            order: 4;
+        }
+        .case-tile:nth-child(3),
+        .case-tile:nth-child(n + 6) {
+            order: 5;
+        }
+        .case-gallery[data-expanded='false'] .case-tile:nth-child(3),
+        .case-gallery[data-expanded='false'] .case-tile:nth-child(n + 6) {
+            display: none;
+        }
+        .case-tile img {
+            padding: 12px 6% 58px;
+        }
+        .case-tile > div {
+            left: 15px;
+            bottom: 15px;
+        }
+        .case-tile strong {
+            font-size: 16px;
+        }
+        .case-tile span {
+            font-size: 14px;
+        }
+        .case-tile > svg {
+            width: 20px;
+            height: 20px;
+            right: 15px;
+            bottom: 15px;
+        }
+        .case-more {
+            display: flex;
+            width: fit-content;
+            margin: 30px auto;
+        }
+        .case-callout {
+            min-height: 700px;
+            align-items: flex-start;
+            padding: 40px 20px 350px;
+            margin: 30px 0 75px;
+            border-radius: 26px;
+        }
+        .case-callout h2 {
+            font-size: 54px;
+        }
+        .case-callout p {
+            margin: 25px 0;
+            font-size: 18px;
+        }
+        .case-callout > img {
+            top: auto;
+            height: 46%;
+            object-position: right bottom;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .case-tile:is(:hover, :focus-visible) img {
+            transform: none;
+        }
+    }
+</style>
+<script>
+    const more = document.querySelector<HTMLButtonElement>('.case-more');
+    const gallery = document.querySelector<HTMLElement>('#case-gallery');
+    gallery?.setAttribute('data-expanded', 'false');
+    more?.addEventListener('click', () => {
+        const expanded = more.getAttribute('aria-expanded') !== 'true';
+        gallery?.setAttribute('data-expanded', String(expanded));
+        more.setAttribute('aria-expanded', String(expanded));
+        if (more.firstChild)
+            more.firstChild.textContent = expanded
+                ? 'Ver menos projetos '
+                : 'Ver portfólio completo ';
+    });
+</script>

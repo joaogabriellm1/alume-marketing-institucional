@@ -1,0 +1,448 @@
+---
+import SectionLabel from '@/components/sections/SectionLabel.astro';
+import type { Post } from '@/utils/blog';
+import BrandPageShell from '@/components/layout/BrandPageShell.astro';
+import Container from '@/components/layout/Container.astro';
+import PostGrid from '@/components/blog/listing/PostGrid.astro';
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import featured from '@/assets/images/alume/blog-callout.webp';
+import heroImage from '@/assets/images/alume/blog-hero.webp';
+interface Props {
+    title: string;
+    description: string;
+    heading?: string;
+    headingAccent?: string;
+    intro?: string;
+    posts: Post[];
+    activeTag?: string;
+}
+const { title, description, heading = title, headingAccent, intro, posts, activeTag } = Astro.props;
+---
+
+<BrandPageShell {title} {description}>
+    <div class="blog-page">
+    <section class="blog-hero">
+            <picture class="blog-hero__artwork">
+                <Image
+                    quality={90}
+                    widths={[480, 768, 1280, 1920, 2560, 3200, 3840]}
+                    sizes={`(max-width: 720px) max(100vw, ${Math.ceil((heroImage.width / heroImage.height) * 600)}px), max(100vw, ${Math.ceil((heroImage.width / heroImage.height) * 100)}svh)`}
+                    src={heroImage}
+                    alt=""
+                    loading="eager"
+                    fetchpriority="high"
+                    class="blog-hero__image"
+                />
+            </picture>
+            <div class="blog-hero__copy">
+            <h1>
+                    {heading}
+                    {headingAccent && (
+                        <>
+                            {' '}
+                            <em>{headingAccent}</em>
+                        </>
+                    )}
+                </h1>
+                <p>
+                    {intro ??
+                        'Conteúdos para pensar marketing com mais estratégia e menos achismo.'}
+            </p>
+            </div>
+            <a class="blog-hero__scroll" href="#conteudo">
+                <img src="/icons/home-scroll.svg" alt="" width="39" height="78" />
+                <span>Role para explorar</span>
+            </a>
+    </section>
+    <section id="conteudo" class="blog-main">
+            <Container class="blog-container">
+                <div class="blog-intro">
+                    <div class="blog-intro__desktop">
+                        <SectionLabel number="01" title="Nossos artigos" class="brand-kicker" />
+                        <h2>
+                            Ideias, estratégias e tendências para uma{' '}
+                            <em>comunicação mais poderosa</em>.
+                    </h2>
+                    </div>
+                    <div class="blog-intro__mobile">
+                        <SectionLabel number="01" title="Nosso blog" class="brand-kicker" />
+                        <h2>
+                            Ideias para enxergar
+                            <br />
+                            sua {[<em>{['marca por outros', <br />, ' ângulos']}</em>, '.']}
+                        </h2>
+                        <p>
+                            Conteúdos sobre marketing, branding, redes sociais e estratégia para
+                            ajudar marcas a tomarem decisões com mais clareza e intenção.
+                </p>
+                    </div>
+                    <p>
+                        No blog da ALUME, compartilhamos conteúdo prático e inspirador sobre
+                        marketing, branding, mídias sociais, estratégia digital e muito mais.
+                    </p>
+                </div>
+                {activeTag && <p class="blog-filter">Categoria: {activeTag}</p>}
+                <div class="blog-grid">
+                <PostGrid posts={posts} activeTag={activeTag} />
+                </div>
+            </Container>
+    </section>
+        <Container class="blog-container">
+            <section class="blog-callout">
+                <Image
+                    quality={90}
+                    widths={[320, 640, 960, 1280, 1920]}
+                    sizes="(max-width: 720px) 92vw, 75vw"
+                    src={featured}
+                    alt=""
+                    class="section-artwork"
+                />
+                <div>
+                    <h2>
+                        <span class="blog-callout__title-desktop">
+                            Sua comunicação ainda <em>pode ir mais longe</em>.
+                        </span>
+                        <span class="blog-callout__title-mobile">
+                            Sua comunicação
+                            <br />
+                            ainda {[<em>{['pode ir mais', <br />, ' longe']}</em>, '.']}
+                        </span>
+                    </h2>
+                    <p>
+                        Explore nossos conteúdos ou fale com a ALUME para transformar ideias em
+                        estratégia.
+                    </p>
+                    <a class="brand-button" href="https://wa.me/5534996829020">
+                        Falar pelo WhatsApp <Icon name="brand-whatsapp" aria-hidden="true" />
+                    </a>
+            </div>
+            </section>
+        </Container>
+    </div>
+</BrandPageShell>
+<style>
+    .blog-page {
+        background: #fff;
+    }
+    .blog-callout__title-mobile {
+        display: none;
+    }
+    .blog-intro__mobile {
+        display: none;
+    }
+    .blog-hero {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        min-height: clamp(600px, 51.04167vw, 980px);
+        padding: 120px 0;
+        overflow: hidden;
+        background: #080706;
+        color: #fff;
+    }
+    .blog-hero__artwork {
+        position: absolute;
+        z-index: -2;
+        inset: 0;
+    }
+    .blog-hero__image {
+        position: absolute;
+        z-index: -2;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
+        object-position: center;
+    }
+    .blog-hero:after {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        content: '';
+        background: linear-gradient(90deg, #050505ed 0%, #050505ac 38%, #05050512 100%);
+    }
+    .blog-hero__copy {
+        width: var(--brand-content-width, 75%);
+        max-width: 1440px;
+        margin-inline: auto;
+    }
+    .blog-hero h1 {
+        margin: 0;
+        font:
+            700 clamp(72px, 7.5vw, 144px)/1 var(--font-display),
+            Impact,
+            sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.035em;
+    }
+    .blog-hero h1 em,
+    .blog-intro h2 em,
+    .blog-callout h2 em {
+        color: #e35b37;
+        font-style: normal;
+    }
+    .blog-hero__copy > p {
+        max-width: 440px;
+        margin: 30px 0 0;
+        font-size: clamp(16px, 1.25vw, 24px);
+        line-height: 1.3;
+    }
+    .blog-hero__scroll {
+        position: absolute;
+        left: 12.5%;
+        bottom: 30px;
+        color: #fff;
+        display: flex;
+        align-items: flex-end;
+        gap: 16px;
+        font-size: 14px;
+        letter-spacing: 0.16em;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+    .blog-hero__scroll img {
+        width: 39px;
+        height: 78px;
+    }
+    .blog-hero__scroll span {
+        margin-bottom: 9px;
+    }
+    .blog-main {
+        padding: clamp(75px, 7.8125vw, 150px) 0 0;
+        background: #fff;
+    }
+    .blog-container {
+        width: var(--brand-content-width, 75%);
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+    .blog-intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.75fr);
+        gap: clamp(40px, 6.25vw, 120px);
+        align-items: center;
+    }
+    .blog-intro h2 {
+        max-width: 760px;
+        margin: 0;
+        font:
+            700 clamp(48px, 4.16667vw, 80px)/1 var(--font-display),
+            Impact,
+            sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+    .blog-intro > p {
+        max-width: 480px;
+        margin: 0;
+        font-size: clamp(16px, 1.25vw, 24px);
+        line-height: 1.3;
+    }
+    .blog-filter {
+        margin: 30px 0 0;
+        color: #e35b37;
+        font-size: 13px;
+    }
+    .blog-callout {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        min-height: clamp(440px, 27.08333vw, 520px);
+        margin: clamp(75px, 7.8125vw, 150px) 0;
+        padding: 60px;
+        overflow: hidden;
+        border-radius: clamp(20px, 1.82292vw, 35px);
+        background: #100e0c;
+        color: white;
+    }
+    .blog-callout > img {
+        position: absolute;
+        z-index: -2;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 40%;
+        opacity: 1;
+    }
+    .blog-callout:after {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        content: '';
+        background: linear-gradient(90deg, #080706ed, #08070620);
+    }
+    .blog-callout > div {
+        max-width: 700px;
+    }
+    .blog-callout h2 {
+        margin: 0;
+        font:
+            700 clamp(60px, 5.41667vw, 104px)/1 var(--font-display),
+            Impact,
+            sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.025em;
+    }
+    .blog-callout p {
+        max-width: 640px;
+        margin: 30px 0;
+        font-size: clamp(16px, 1.25vw, 24px);
+        line-height: 1.3;
+    }
+    @media (min-width: 901px) {
+        .blog-hero {
+            height: 100svh;
+            min-height: 0;
+            background: #010102;
+            padding-block: 100px;
+        }
+        .blog-hero__artwork {
+            -webkit-mask-image: url('/icons/brand-hero-mask.svg');
+            mask-image: url('/icons/brand-hero-mask.svg');
+            -webkit-mask-size: 100% 100%;
+            mask-size: 100% 100%;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+        }
+        .blog-hero__image {
+            inset: -10.40816% auto auto -34.11458%;
+            width: 138.22917%;
+            height: 113.16327%;
+        }
+        .blog-hero::after {
+            background: linear-gradient(
+                90deg,
+                #010102 28%,
+                rgb(1 1 2 / 85%) 42%,
+                rgb(1 1 2 / 35%) 56%,
+                transparent 72%
+            );
+        }
+        .blog-hero h1 {
+            font-size: min(clamp(72px, 7.5vw, 144px), 14svh);
+        }
+    }
+    @media (max-width: 720px) {
+        .blog-hero {
+            min-height: 493px;
+            padding: 80px 0 260px;
+            align-items: flex-start;
+        }
+        .blog-hero__copy {
+            width: 92%;
+        }
+        .blog-hero__image {
+            object-position: 80% bottom;
+            -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%);
+            mask-image: linear-gradient(to bottom, transparent, #000 30%);
+        }
+        .blog-hero:after {
+            background: linear-gradient(180deg, #050505 0%, #050505e6 35%, #05050500 80%);
+        }
+        .blog-hero h1 {
+            font-size: 64px;
+        }
+        .blog-hero__scroll {
+            left: 4%;
+            gap: 8px;
+            font-size: 8px;
+        }
+        .blog-hero__scroll img {
+            width: 17px;
+            height: 34px;
+        }
+        .blog-hero__scroll span {
+            margin-bottom: 3px;
+        }
+        .blog-main {
+            padding: 68px 0 0;
+        }
+        .blog-container {
+            width: 92%;
+        }
+        .blog-intro {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        .blog-intro__desktop,
+        .blog-intro > p {
+            display: none;
+        }
+        .blog-intro__mobile {
+            display: block;
+        }
+        .blog-intro h2 {
+            font-size: clamp(42px, 12.30769vw, 48px);
+        }
+        .blog-intro__mobile p {
+            margin: 14px 0 0;
+            font-size: 16px;
+            line-height: 1.3;
+        }
+        .blog-intro__mobile :global(.section-label.section-label) {
+            margin-bottom: 20px;
+        }
+        .blog-callout__title-desktop {
+            display: none;
+        }
+        .blog-callout__title-mobile {
+            display: block;
+        }
+        .blog-callout {
+            min-height: 628px;
+            margin: 75px 0;
+            padding: 40px 20px 260px;
+            align-items: flex-start;
+        }
+        .blog-callout h2 {
+            font-size: 48px;
+        }
+        .blog-callout p {
+            margin: 24px 0 30px;
+            font-size: 18px;
+    }
+        .blog-callout > img {
+            top: auto;
+            height: 55%;
+            object-position: right bottom;
+        }
+        .blog-callout::after {
+            background: linear-gradient(180deg, #100e0c 40%, transparent 75%);
+        }
+    }
+    @media (min-width: 721px) and (max-width: 1100px) {
+        .blog-hero {
+            height: min(900px, 100svh);
+            min-height: 700px;
+        }
+        .blog-hero h1 {
+            font-size: 88px;
+        }
+        .blog-intro {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        .blog-intro > p {
+            max-width: 620px;
+            font-size: 18px;
+        }
+        .blog-callout {
+            min-height: 420px;
+            padding: 36px;
+        }
+        .blog-callout > div {
+            max-width: 60%;
+        }
+        .blog-callout h2 {
+            font-size: 52px;
+        }
+        .blog-callout p {
+            font-size: 18px;
+        }
+    }
+</style>

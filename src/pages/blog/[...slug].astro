@@ -1,0 +1,72 @@
+---
+import { render } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import '@/styles/tablet-compositions.css';
+import AlumeHeader from '@/components/layout/AlumeHeader.astro';
+import AlumeFooter from '@/components/layout/AlumeFooter.astro';
+import PostContent from "@/components/blog/post/PostContent.astro";
+import PostHead from "@/components/seo/PostHead.astro";
+import placeholder from "@/assets/post-placeholder.png";
+import { getPostData, getPublishedPosts, type Post } from "@/utils/blog";
+
+export async function getStaticPaths() {
+  return [];
+}
+
+const { post } = Astro.props as { post: Post };
+const postData = getPostData(post);
+const { Content } = await render(post);
+const description = postData.description;
+const imageURL = postData.coverImage?.src ?? placeholder.src;
+---
+
+<Layout
+  title={postData.title}
+  {description}
+  {imageURL}
+  imageAlt={postData.title}
+  canonicalURL={`/blog/${postData.slug}/`}
+  openGraphType="article"
+    header={false}
+    footer={false}
+>
+  <PostHead
+    slot="head"
+    title={postData.title}
+    slug={postData.slug}
+    {description}
+    {imageURL}
+    publishedTime={postData.pubDate}
+    modifiedTime={postData.updatedDate}
+    author={postData.author}
+    tags={postData.tags}
+  />
+
+    <div class="post-header">
+        <AlumeHeader compact />
+    </div>
+  <PostContent
+    title={postData.title}
+    pubDate={postData.pubDate}
+    updatedDate={postData.updatedDate}
+    author={postData.author}
+    tags={postData.tags}
+    coverImage={postData.coverImage}
+  >
+    <Content />
+  </PostContent>
+    <AlumeFooter slot="footer" variant="home" />
+</Layout>
+
+<style>
+    .post-header {
+        position: relative;
+        min-height: 110px;
+        background: #010102;
+    }
+    @media (max-width: 1100px) {
+        .post-header {
+            min-height: 61px;
+        }
+    }
+</style>

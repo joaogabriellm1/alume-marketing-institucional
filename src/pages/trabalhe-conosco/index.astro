@@ -1,0 +1,384 @@
+---
+import SectionLabel from '@/components/sections/SectionLabel.astro';
+import { Image } from 'astro:assets';
+import BrandPageShell from '@/components/layout/BrandPageShell.astro';
+import BrandHero from '@/components/sections/BrandHero.astro';
+import Container from '@/components/layout/Container.astro';
+import people from '@/assets/images/alume/careers-hero.webp';
+import brandObjects from '@/assets/images/alume/careers-brand-objects.webp';
+import { Icon } from 'astro-icon/components';
+import { formSubmitAction } from '@/config/forms';
+---
+
+<BrandPageShell
+    title="Trabalhe Conosco | ALUME Marketing"
+    description="Seu talento pode fazer parte das ideias da ALUME."
+>
+    <BrandHero
+        image={people}
+        title="Seu talento pode fazer parte de ideias que ganham presença"
+        titleLines={['Seu talento pode', 'fazer parte de', 'ideias que ganham', 'presença']}
+        mobileTitleLines={['Seu talento pode', 'fazer parte de', 'ideias que ganham', 'presença']}
+        variant="careers"
+        titleBefore="Seu talento pode fazer parte de ideias que"
+        titleAccent="ganham presença"
+        description={[
+            'A ALUME é feita por pessoas que pensam, criam, planejam, produzem e transformam ideias em comunicação com presença.',
+            'Se você gosta de marketing, criatividade, design, conteúdo, audiovisual, estratégia ou performance, queremos conhecer você.',
+        ]}
+    />
+    <section id="conteudo" class="career-section">
+        <Container class="career-container career-layout">
+            <div class="career-form-column">
+                <SectionLabel
+                    number="02"
+                    mobileNumber="01"
+                    title="Candidatura"
+                    class="brand-kicker"
+                    theme="dark"
+                />
+                <h2 class="brand-title">
+                    Envie suas <em>informações</em>
+                </h2>
+                <p class="career-lead">
+                    Preencha seus dados e conte um pouco sobre sua trajetória, experiências e como
+                    você pode somar com a ALUME.
+                </p>
+                <form
+                    class="career-form"
+                    action={formSubmitAction}
+                    method="post"
+                    enctype="multipart/form-data"
+                >
+                    <input type="hidden" name="_subject" value="Nova candidatura pelo site ALUME" />
+                    <input type="hidden" name="_template" value="table" />
+                    <label class="form-full">
+                        <span class="sr-only">Nome completo</span>
+                        <input
+                            name="nome"
+                            placeholder="Nome Completo:"
+                            autocomplete="name"
+                            required
+                        />
+                    </label>
+                    <label>
+                        <span class="sr-only">E-mail</span>
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="E-mail:"
+                            autocomplete="email"
+                            required
+                        />
+                    </label>
+                    <label>
+                        <span class="sr-only">Telefone</span>
+                        <input
+                            type="tel"
+                            name="telefone"
+                            placeholder="Telefone:"
+                            autocomplete="tel"
+                        />
+                    </label>
+                    <label>
+                        <span class="sr-only">Portfólio</span>
+                        <input type="url" name="portfolio" placeholder="Portfólio:" />
+                    </label>
+                    <label>
+                        <span class="sr-only">LinkedIn</span>
+                        <input type="url" name="linkedin" placeholder="LinkedIn:" />
+                    </label>
+                    <label class="career-upload">
+                        <span aria-hidden="true">Anexar currículo</span>
+                        <input
+                            type="file"
+                            name="attachment"
+                            accept=".pdf,.doc,.docx"
+                            aria-label="Anexar currículo"
+                        />
+                    </label>
+                    <label>
+                        <span class="sr-only">Área desejada</span>
+                        <input name="area" placeholder="Área desejada:" />
+                    </label>
+                    <label class="form-full">
+                        <span class="sr-only">Mensagem</span>
+                        <textarea
+                            name="mensagem"
+                            placeholder="Mensagem"
+                            rows="5"
+                            required
+                        ></textarea>
+                    </label>
+                    <button class="career-submit" type="submit" disabled={!formSubmitAction}>
+                        Enviar candidatura <Icon name="lucide:pointer" aria-hidden="true" />
+                    </button>
+                </form>
+            </div>
+            <div class="career-image">
+                <Image
+                    quality={90}
+                    widths={[320, 640, 960, 1280, 1920]}
+                    sizes="(max-width: 720px) 88vw, (max-width: 1200px) 60vw, 45vw"
+                    src={brandObjects}
+                    alt="Objetos de marca e materiais ALUME"
+                />
+            </div>
+        </Container>
+    </section>
+</BrandPageShell>
+<script>
+    document.querySelectorAll<HTMLInputElement>('.career-upload input').forEach((input) => {
+        input.addEventListener('change', () => {
+            const file = input.files?.[0];
+            input.setCustomValidity(
+                file && file.size > 10_000_000 ? 'O currículo deve ter no máximo 10 MB.' : '',
+            );
+            const text = input.parentElement?.querySelector('span');
+            if (text) text.textContent = file?.name ?? 'Anexar currículo';
+        });
+    });
+</script>
+<style>
+    .career-section {
+        position: relative;
+        container-type: inline-size;
+        padding: 150px 0;
+        background: #100e0c;
+        color: white;
+        overflow: hidden;
+    }
+    .career-container {
+        width: var(--brand-content-width, 75%);
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+    .career-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 950fr) minmax(0, 350fr);
+        gap: 9.72%;
+        align-items: stretch;
+    }
+    .career-form-column {
+        padding-bottom: 0;
+    }
+    .career-form-column .brand-title {
+        max-width: 500px;
+        font-size: clamp(54px, 4.6875vw, 90px);
+    }
+    .career-form-column .brand-title em {
+        display: block;
+    }
+    .career-lead {
+        max-width: 510px;
+        color: white;
+        line-height: 1.55;
+    }
+    .career-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-top: 34px;
+    }
+    .career-form label {
+        display: block;
+    }
+    .career-form input,
+    .career-form textarea {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        min-height: 56px;
+        padding: 14px 17px;
+        border: 1px solid #262321;
+        border-radius: 8px;
+        background: #111;
+        color: #fff;
+        font: inherit;
+    }
+    .career-form input::placeholder,
+    .career-form textarea::placeholder {
+        color: #a7a3a1;
+    }
+    .career-form input[type='file'] {
+        padding: 13px;
+        font-size: 13px;
+    }
+    .career-form textarea {
+        min-height: 150px;
+        resize: vertical;
+    }
+    .career-form .form-full,
+    .career-submit {
+        grid-column: 1/-1;
+    }
+    .career-submit {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        min-height: 57px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--color-brand-accent-text);
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    .career-submit svg {
+        width: 18px;
+        height: 18px;
+        transform: rotate(20deg);
+    }
+    .career-upload {
+        position: relative;
+        display: flex !important;
+        min-width: 0;
+        align-items: center;
+        overflow: hidden;
+        padding: 14px 17px;
+        border: 1px solid #262321;
+        border-radius: 8px;
+        background: #111;
+        color: #a7a3a1;
+        cursor: pointer;
+    }
+    .career-upload > span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .career-upload:focus-within {
+        outline: 2px solid var(--color-brand-accent);
+        outline-offset: 3px;
+    }
+    .career-upload input[type='file'] {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+    }
+    @media (min-width: 721px) {
+        .career-image img {
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%);
+            mask-image: linear-gradient(90deg, transparent, #000 25%);
+        }
+    }
+    .career-image {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+    .career-image img {
+        position: absolute;
+        left: 67.44792cqw;
+        bottom: -4.32292cqw;
+        width: 44.58333cqw;
+        height: auto;
+        max-width: none;
+    }
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+    @media (max-width: 720px) {
+        .career-section {
+            padding: 65px 0 0;
+        }
+        .career-container {
+            width: 92%;
+        }
+        .career-layout {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        .career-form-column {
+            padding-bottom: 0;
+        }
+        .career-form {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 24px;
+        }
+        .career-form input {
+            min-height: 33px;
+            height: 33px;
+            padding: 6px 12px;
+        }
+        .career-upload {
+            min-height: 33px;
+            padding: 6px 12px;
+        }
+        .career-form input[type='file'] {
+            font-size: 11px;
+        }
+        .career-form textarea {
+            min-height: 136px;
+            padding: 13px;
+        }
+        .career-submit {
+            min-height: 44px;
+        }
+        .career-form-column .brand-title {
+            font-size: 48px;
+        }
+        .career-image {
+            position: relative;
+            height: 121.79487vw;
+            min-height: 0;
+            margin: 0 -7%;
+            overflow: hidden;
+        }
+        .career-image img {
+            inset: -42.78762vw auto auto -14.80936vw;
+            width: 129.57264vw;
+            height: auto;
+        }
+    }
+    @media (min-width: 380px) and (max-width: 720px) {
+        .career-form {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+    @media (min-width: 721px) and (max-width: 1100px) {
+        .career-section {
+            padding: 75px 0 0;
+        }
+        .career-layout {
+            grid-template-columns: 1fr;
+            gap: 48px;
+        }
+        .career-form-column {
+            width: 100%;
+            max-width: 720px;
+            margin-inline: auto;
+        }
+        .career-image {
+            position: relative;
+            inset: auto;
+            width: 100vw;
+            height: 440px;
+            margin-inline: calc((100% - 100vw) / 2);
+            overflow: hidden;
+        }
+        .career-image img {
+            position: static;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 60%;
+            -webkit-mask-image: linear-gradient(transparent, #000 60px);
+            mask-image: linear-gradient(transparent, #000 60px);
+        }
+    }
+</style>

@@ -1,0 +1,477 @@
+---
+import SectionLabel from '@/components/sections/SectionLabel.astro';
+import BrandPageShell from '@/components/layout/BrandPageShell.astro';
+import BrandHero from '@/components/sections/BrandHero.astro';
+import Container from '@/components/layout/Container.astro';
+import contactPhoto from '@/assets/images/alume/contact-hero.webp';
+import contactBackground from '@/assets/images/alume/agency-pillars-background.webp';
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import { formSubmitAction } from '@/config/forms';
+import { socialLinks } from '@/config/social';
+---
+
+<BrandPageShell
+    title="Contato | ALUME Marketing"
+    description="Comece por uma conversa com a equipe ALUME."
+>
+    <BrandHero
+        image={contactPhoto}
+        title="Comece por uma conversa."
+        titleLines={['Comece por', 'uma conversa.']}
+        mobileTitleLines={['Comece por', 'uma conversa.']}
+        variant="contact"
+        titleBefore="Comece por uma"
+        titleAccent="conversa"
+        description="Se sua marca precisa se comunicar melhor, organizar ideias ou começar um novo projeto, fale com a ALUME."
+    />
+    <section id="conteudo" class="contact-form-section">
+        <Container class="contact-container contact-form-layout">
+            <div>
+                <SectionLabel number="01" title="Contato" class="brand-kicker" />
+                <h2 class="brand-title">
+                    Envie sua <em>mensagem</em>
+                </h2>
+                <p>
+                    Preencha o formulário e conte um pouco sobre o que sua marca precisa neste
+                    momento.
+                </p>
+            </div>
+            <form
+                class="contact-form"
+                action={formSubmitAction}
+                method="post"
+                enctype="multipart/form-data"
+            >
+                <input type="hidden" name="_subject" value="Nova mensagem pelo site ALUME" />
+                <input type="hidden" name="_template" value="table" />
+                <label class="form-full">
+                    <span class="sr-only">Nome completo</span>
+                    <input name="nome" placeholder="Nome Completo:" autocomplete="name" required />
+                </label>
+                <label>
+                    <span class="sr-only">E-mail</span>
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="E-mail:"
+                        autocomplete="email"
+                        required
+                    />
+                </label>
+                <label>
+                    <span class="sr-only">Telefone</span>
+                    <input type="tel" name="telefone" placeholder="Telefone:" autocomplete="tel" />
+                </label>
+                <label class="form-full">
+                    <span class="sr-only">Mensagem</span>
+                    <textarea name="mensagem" placeholder="Mensagem" rows="5" required></textarea>
+                </label>
+                <button class="contact-submit" type="submit" disabled={!formSubmitAction}>
+                    Enviar <Icon name="lucide:pointer" aria-hidden="true" />
+                </button>
+            </form>
+        </Container>
+    </section>
+    <section class="contact-info">
+        <Image
+            quality={90}
+            src={contactBackground}
+            alt=""
+            class="contact-info__background section-artwork"
+            widths={[1280, 1920]}
+            sizes="100vw"
+        />
+        <Container class="contact-container">
+            <SectionLabel
+                number="02"
+                title="Informações de contato"
+                class="brand-kicker"
+                theme="dark"
+                align="center"
+            />
+            <h2>
+                Vamos falar sobre o{' '}
+                {[<em>{['próximo', <br />, ' movimento da sua marca']}</em>, '?']}
+            </h2>
+            <p class="contact-info__intro">
+                Escolha o melhor canal e entre em contato com a equipe.
+            </p>
+            <div class="contact-cards">
+                <a class="contact-card" href="https://wa.me/5534996829020">
+                    <div class="contact-card__body">
+                        <h3>
+                            <span class="contact-card__icon">
+                                <Icon name="brand-whatsapp" aria-hidden="true" />
+                            </span>
+                            WhatsApp
+                        </h3>
+                        <p>(34) 99682-9020</p>
+                    </div>
+                </a>
+                <a
+                    class="contact-card"
+                    href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Bocaiuva+434+Uberlandia+MG"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Endereço da ALUME no mapa (abre em nova aba)"
+                >
+                    <div class="contact-card__body">
+                        <h3>
+                            <span class="contact-card__icon">
+                                <Icon name="lucide:map-pin" aria-hidden="true" />
+                            </span>
+                            Endereço
+                        </h3>
+                        <p>
+                            Rua Bocaiúva, 434, sala 5<br />
+                            Uberlândia - MG
+                        </p>
+                    </div>
+                </a>
+                <div class="contact-card">
+                    <div class="contact-card__body">
+                        <h3>Redes sociais</h3>
+                        <div class="contact-social">
+                            {socialLinks.map(({ name, icon, href }) => (
+                                <a
+                                    href={href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={name + ' da ALUME (abre em nova aba)'}
+                                >
+                                    <Icon name={icon} aria-hidden="true" />
+                                </a>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+                <a class="contact-card" href="mailto:marcos@alumemarketing.com.br">
+                    <div class="contact-card__body">
+                        <h3>
+                            <span class="contact-card__icon">
+                                <Icon name="lucide:mail" aria-hidden="true" />
+                            </span>
+                            E-mail
+                        </h3>
+                        <p>marcos@alumemarketing.com.br</p>
+                    </div>
+                </a>
+            </div>
+        </Container>
+    </section>
+</BrandPageShell>
+<style>
+    .contact-container {
+        width: var(--brand-content-width, 75%);
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+    .contact-form-section {
+        padding: clamp(75px, 7.8125vw, 150px) 0;
+        background: #f7f6f5;
+    }
+    .contact-form-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 370fr) minmax(0, 950fr);
+        gap: 8.33%;
+        align-items: center;
+    }
+    .contact-form-layout > div {
+        max-width: 340px;
+    }
+    .contact-form-layout .brand-title {
+        font-size: clamp(54px, 4.6875vw, 90px);
+    }
+    .contact-form-layout .brand-title em {
+        display: block;
+    }
+    .contact-form-layout > div > p:not(.brand-kicker) {
+        line-height: 1.55;
+    }
+    .contact-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+    .contact-form label {
+        display: block;
+    }
+    .contact-form input,
+    .contact-form textarea {
+        display: block;
+        width: 100%;
+        border: 0;
+        border-radius: 9px;
+        background: #fff;
+        padding: 17px 20px;
+        color: #171311;
+        font: inherit;
+    }
+    .contact-form input {
+        height: 57px;
+    }
+    .contact-form textarea {
+        min-height: 175px;
+        resize: vertical;
+    }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+        color: #c2c0bf;
+    }
+    .form-full {
+        grid-column: 1/-1;
+    }
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+    .contact-submit {
+        grid-column: 1/-1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 58px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--color-brand-accent-text);
+        color: #fff;
+        font: inherit;
+        cursor: pointer;
+    }
+    .contact-submit svg {
+        transform: rotate(20deg);
+        width: 18px;
+    }
+    .contact-info {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: clamp(75px, 7.8125vw, 150px) 0;
+        background: #100e0c;
+        color: #fff;
+        text-align: center;
+    }
+    .contact-info__background {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.12;
+        mask-image: linear-gradient(to bottom, #000, transparent 75%);
+    }
+    .contact-info > .contact-container > .brand-kicker {
+        justify-content: center;
+    }
+    .contact-info h2 {
+        margin: 0;
+        font:
+            700 clamp(54px, 4.6875vw, 90px)/1 var(--font-display),
+            Impact,
+            sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+    .contact-info h2 em {
+        color: #e35b37;
+        font-style: normal;
+    }
+    .contact-info__intro {
+        color: white;
+    }
+    @media (max-width: 720px) {
+        .contact-container {
+            width: 92%;
+        }
+        .contact-form-section {
+            padding: 70px 0;
+        }
+        .contact-form-layout {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        .contact-form {
+            gap: 10px;
+        }
+        .contact-form input {
+            height: 33px;
+            padding: 6px 13px;
+        }
+        .contact-form textarea {
+            min-height: 92px;
+            height: 92px;
+            padding: 14px;
+        }
+        .contact-form-layout .brand-title {
+            font-size: 48px;
+        }
+        .contact-submit {
+            min-height: 44px;
+        }
+        .contact-info {
+            padding: 70px 0 80px;
+        }
+        .contact-info h2 {
+            font-size: 54px;
+        }
+        .contact-info h2 br {
+            display: none;
+        }
+    }
+    @media (min-width: 721px) and (max-width: 900px) {
+        .contact-form-layout {
+            grid-template-columns: 1fr;
+            gap: 36px;
+        }
+        .contact-form-layout > div {
+            max-width: 600px;
+        }
+    }
+
+    @media (min-width: 1001px) {
+        .contact-info > .contact-container {
+            width: 76.5%;
+        }
+        .contact-info :global(.section-label.section-label) {
+            font-size: clamp(10px, 0.8333vw, 16px);
+            margin-bottom: clamp(24px, 2.0833vw, 40px);
+            gap: 8px;
+        }
+        .contact-info :global(.section-label.section-label::after) {
+            width: clamp(38px, 3.5vw, 68px);
+        }
+        .contact-info h2 {
+            line-height: 0.9;
+            font-size: clamp(48px, 4.6875vw, 90px);
+        }
+        .contact-info__intro {
+            font-size: clamp(14px, 1.09375vw, 21px);
+            line-height: 1.5;
+            margin: 16px 0 0;
+        }
+    }
+    .contact-cards {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: clamp(20px, 2.0833vw, 40px);
+        margin: clamp(20px, 1.5625vw, 30px) auto 0;
+        text-align: center;
+    }
+    .contact-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-content: center;
+        width: calc((100% - 2 * clamp(20px, 2.0833vw, 40px)) / 3);
+        min-width: 0;
+        min-height: clamp(104px, 9.6vw, 184px);
+        padding: 18px 20px;
+        border: 1px solid #a44526;
+        border-radius: 22px;
+        background: #100e0c66;
+        color: white;
+        text-decoration: none;
+        font-size: clamp(14px, 1.09375vw, 21px);
+        transition:
+            transform var(--motion-hover) var(--motion-ease),
+            border-color var(--motion-hover) var(--motion-ease),
+            box-shadow var(--motion-hover) var(--motion-ease);
+    }
+    .contact-card__icon {
+        display: grid;
+        place-items: center;
+        width: 18px;
+        height: 18px;
+        flex: none;
+        color: white;
+    }
+    .contact-card__icon :global(svg) {
+        width: 18px;
+        height: 18px;
+    }
+    .contact-card__body {
+        min-width: 0;
+    }
+    .contact-card:last-child {
+        width: 45%;
+    }
+    .contact-card h3 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 0 0 4px;
+        font-size: inherit;
+        font-weight: 700;
+        line-height: 24px;
+    }
+    .contact-card p {
+        margin: 0;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+    .contact-card:is(:hover, :focus-within) {
+        color: white;
+        border-color: #f17b5a;
+        box-shadow: 0 10px 25px #0003;
+        transform: translateY(-3px);
+    }
+    .contact-social {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0;
+    }
+    .contact-social a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        color: white;
+        transition: color var(--motion-hover) var(--motion-ease);
+    }
+    .contact-social a:is(:hover, :focus-visible) {
+        color: #f17b5a;
+    }
+    .contact-social :global(svg) {
+        width: 22px;
+        height: 22px;
+    }
+    @media (min-width: 721px) and (max-width: 1000px) {
+        .contact-card,
+        .contact-card:last-child {
+            width: calc((100% - 24px) / 2);
+            min-height: 140px;
+        }
+        .contact-cards {
+            gap: 24px;
+        }
+    }
+    @media (max-width: 720px) {
+        .contact-cards {
+            gap: 16px;
+        }
+        .contact-card,
+        .contact-card:last-child {
+            width: 100%;
+            padding: 24px;
+            min-height: 128px;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .contact-card:is(:hover, :focus-within) {
+            transform: none;
+        }
+    }
+</style>

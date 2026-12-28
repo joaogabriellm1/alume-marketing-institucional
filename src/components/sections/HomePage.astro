@@ -1,0 +1,865 @@
+---
+import HomeCarousel from '@/components/sections/HomeCarousel.astro';
+import SectionLabel from '@/components/sections/SectionLabel.astro';
+import { Image, getImage } from 'astro:assets';
+import '@/styles/home.css';
+import '@/styles/tablet-compositions.css';
+import { Icon } from 'astro-icon/components';
+import Layout from '@/layouts/Layout.astro';
+import Container from '@/components/layout/Container.astro';
+import { clients, testimonials } from '@/data/home-clients';
+import AlumeHeader from '@/components/layout/AlumeHeader.astro';
+import AlumeFooter from '@/components/layout/AlumeFooter.astro';
+import heroPhoto from '@/assets/images/alume/home-hero-photo.png';
+import agencyTeam from '@/assets/images/alume/agency-team.png';
+import agencyCampaign from '@/assets/images/alume/agency-campaign.png';
+import agencyStudio from '@/assets/images/alume/agency-studio.png';
+import agencyCoffee from '@/assets/images/alume/agency-coffee.png';
+import agencyVideo from '@/assets/images/alume/home-agency-film.webp';
+import impactPhoto from '@/assets/images/alume/home-impact-background.png';
+import solutionOnline from '@/assets/images/alume/solution-offline.png';
+import solutionExperience from '@/assets/images/alume/solution-experience.png';
+import serviceBranding from '@/assets/images/alume/home-service-branding.webp';
+import { cases } from '@/data/cases';
+import contactPhoto from '@/assets/images/alume/home-contact-background.png';
+import mobileAgency from '@/assets/images/alume/home-agency-mobile.webp';
+import mobileImpact from '@/assets/images/alume/home-impact-mobile.webp';
+import mobileOnline from '@/assets/images/alume/home-online-mobile.webp';
+import mobileOffline from '@/assets/images/alume/home-offline-mobile.webp';
+import mobileContact from '@/assets/images/alume/home-contact-mobile.webp';
+import mobileAtmosphere from '@/assets/images/alume/home-mobile-atmosphere.webp';
+
+const agencyPhotos = [agencyTeam, agencyCampaign, agencyStudio, agencyCoffee];
+
+const whatsapp = 'https://wa.me/5534996829020';
+const heroAvif = await getImage({
+    src: heroPhoto,
+    widths: [480, 768, 1280, 1920],
+    format: 'avif',
+    quality: 65,
+});
+---
+
+<Layout
+    title="Estratégia, criatividade e presença"
+    description="Marketing, criatividade e comunicação para marcas que querem sair do óbvio e construir mais presença no mercado."
+    header={false}
+    footer={false}
+>
+    <div class="home-page">
+        <section class="hero" id="topo" aria-labelledby="hero-title">
+            <picture>
+                <source
+                    type="image/avif"
+                    srcset={heroAvif.srcSet.attribute}
+                    sizes="(max-width: 600px) 184vw, max(100vw, 178svh)"
+                />
+                <Image
+                    quality={90}
+                    widths={[480, 768, 1280, 1920, 2560, 3200, 3840]}
+                    sizes="(max-width: 600px) 184vw, max(100vw, 178svh)"
+                    src={heroPhoto}
+                    alt=""
+                    class="hero__image"
+                    loading="eager"
+                    fetchpriority="high"
+                />
+            </picture>
+            <div class="hero__shade" aria-hidden="true"></div>
+            <AlumeHeader compact home />
+            <Container class="hero__content mx-auto w-17/20 max-w-7xl">
+                <p class="eyebrow eyebrow--light">
+                    <span></span>Estratégia <i></i> Resultados
+                </p>
+                <h1 id="hero-title">
+                    <span>Sua marca não </span>
+                    <span>nasceu para </span>{' '}
+                    <span>
+                        ser
+                        <br class="hero__mobile-break" /> <em>mais uma</em>.
+                    </span>
+                </h1>
+                <p class="hero__copy">
+                    Sua marca tem mais a dizer. A <strong>ALUME</strong> ajuda a transformar isso em
+                    presença, estratégia e comunicação de verdade.
+                </p>
+                <div class="hero__actions">
+                    <a class="button button--coral" href="#solucoes">
+                        Conheça as soluções{' '}
+                        <Icon name="lucide:chevron-right" class="button-icon" aria-hidden="true" />
+                    </a>
+                    <a
+                        class="button button--outline"
+                        href={whatsapp}
+                        target="_blank"
+                        rel="noreferrer"
+                    >
+                        Fale com a gente{' '}
+                        <img
+                            class="hero-chat-icon"
+                            src="/icons/home-chat.svg?v=2"
+                            alt=""
+                            width="29"
+                            height="29"
+                        />
+                    </a>
+                </div>
+            </Container>
+            <div class="hero__proof">
+                <img
+                    class="hero-results-icon"
+                    src="/icons/home-results.svg"
+                    alt=""
+                    width="38"
+                    height="52"
+                />
+                <p>
+                    <strong>
+                        Da estratégia
+                        <br />
+                        aos resultados
+                    </strong>
+                    <small>
+                        Comunicação que
+                        <br />
+                        gera valor de verdade.
+                    </small>
+                </p>
+            </div>
+            <a class="scroll-cue" href="#clientes">
+                <img
+                    class="hero-scroll-icon"
+                    src="/icons/home-scroll.svg"
+                    alt=""
+                    width="39"
+                    height="78"
+                />
+                <small>Role para explorar</small>
+            </a>
+        </section>
+
+        <section class="clients" id="clientes" aria-label="Marcas que confiam na ALUME">
+            <Container class="clients__inner mx-auto w-17/20 max-w-7xl">
+                <HomeCarousel
+                    id="logos-clientes"
+                    label="Logos dos clientes"
+                    trackClass="clients__logos"
+                    marquee
+                >
+                    {clients.map(({ name, src, width, height }) => (
+                        <li class="clients__logo">
+                            <img
+                                {src}
+                                {width}
+                                {height}
+                                alt={name}
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </li>
+                    ))}
+                </HomeCarousel>
+            </Container>
+        </section>
+
+        <section class="agency section-paper" id="agencia">
+            <Container class="agency__inner mx-auto w-17/20 max-w-7xl">
+                <div class="agency__copy">
+                    <SectionLabel number="01" title="A AGÊNCIA" class="eyebrow eyebrow--agency" />
+                    <h2>
+                        Criatividade com
+                        <br />
+                        direção.{' '}
+                        <em>
+                            Estratégia
+                            <br class="home-desktop-break" /> com
+                            <br class="home-mobile-break" /> presença.
+                        </em>
+                    </h2>
+                    <p>
+                        Somos uma <strong>agência 360</strong> que conecta planejamento, criação,
+                        conteúdo, audiovisual, mídia, materiais digitais e impressos em uma
+                        comunicação mais completa. Cada estratégia é construída pensando na
+                        realidade da sua empresa, não em fórmulas prontas.
+                    </p>
+                    <a class="button button--coral" href="/a-agencia/">
+                        Conheça a agência{' '}
+                        <Icon name="lucide:chevron-right" class="arrow-icon" aria-hidden="true" />
+                    </a>
+                    <div class="stats">
+                        <div>
+                            <svg viewBox="0 0 59 41" aria-hidden="true">
+                                <path
+                                    d="M29.5 0C24.3003 0 20.0851 4.17189 20.0851 9.31818C20.0851 14.4645 24.3003 18.6364 29.5 18.6364C34.6997 18.6364 38.9149 14.4645 38.9149 9.31818C38.9149 4.17189 34.6997 0 29.5 0ZM23.8511 9.31818C23.8511 6.23041 26.3802 3.72727 29.5 3.72727C32.6198 3.72727 35.1489 6.23041 35.1489 9.31818C35.1489 12.406 32.6198 14.9091 29.5 14.9091C26.3802 14.9091 23.8511 12.406 23.8511 9.31818Z"
+                                    fill="#E35B37"
+                                    fill-rule="evenodd"
+                                    clip-rule="evenodd"
+                                />
+                                <path
+                                    d="M21.9681 22.3636C16.7684 22.3636 12.5532 26.5355 12.5532 31.6818C12.5532 36.8281 16.7684 41 21.9681 41H37.0319C42.2316 41 46.4468 36.8281 46.4468 31.6818C46.4468 26.5355 42.2316 22.3636 37.0319 22.3636H21.9681ZM16.3191 31.6818C16.3191 28.594 18.8483 26.0909 21.9681 26.0909H37.0319C40.1517 26.0909 42.6809 28.594 42.6809 31.6818C42.6809 34.7696 40.1517 37.2727 37.0319 37.2727H21.9681C18.8483 37.2727 16.3191 34.7696 16.3191 31.6818Z"
+                                    fill="#E35B37"
+                                    fill-rule="evenodd"
+                                    clip-rule="evenodd"
+                                />
+                                <path
+                                    d="M18.8352 15.8748C18.4392 15.2452 17.6961 14.9091 16.9468 14.9091C13.827 14.9091 11.2979 12.406 11.2979 9.31818C11.2979 6.23041 13.827 3.72727 16.9468 3.72727C17.6961 3.72727 18.4392 3.39114 18.8352 2.76153C18.8527 2.73368 18.8703 2.70591 18.888 2.67821C19.5473 1.64822 19.2133 0.189844 17.9887 0.0564141C17.6466 0.0191358 17.299 0 16.9468 0C11.7471 0 7.53191 4.17189 7.53191 9.31818C7.53191 14.4645 11.7471 18.6364 16.9468 18.6364C17.299 18.6364 17.6466 18.6172 17.9887 18.58C19.2133 18.4465 19.5473 16.9881 18.888 15.9582C18.8703 15.9305 18.8527 15.9027 18.8352 15.8748Z"
+                                    fill="#E35B37"
+                                />
+                                <path
+                                    d="M11.1931 35.5752C10.9081 35.1046 10.4051 34.7879 9.85071 34.7879H9.41489C6.29507 34.7879 3.76596 32.2847 3.76596 29.197C3.76596 26.1092 6.29507 23.6061 9.41489 23.6061H9.85071C10.4051 23.6061 10.9081 23.2893 11.1931 22.8187C11.8889 21.6699 11.1339 19.8788 9.78067 19.8788H9.41489C4.21519 19.8788 0 24.0507 0 29.197C0 34.3433 4.21519 38.5152 9.41489 38.5152H9.78067C11.1339 38.5152 11.8889 36.724 11.1931 35.5752Z"
+                                    fill="#E35B37"
+                                />
+                                <path
+                                    d="M40.112 15.9582C39.4527 16.9881 39.7867 18.4465 41.0113 18.58C41.3534 18.6172 41.701 18.6364 42.0532 18.6364C47.2529 18.6364 51.4681 14.4645 51.4681 9.31818C51.4681 4.17189 47.2529 0 42.0532 0C41.701 0 41.3534 0.0191359 41.0113 0.0564145C39.7867 0.189845 39.4527 1.64822 40.112 2.67821C40.1297 2.70591 40.1473 2.73368 40.1648 2.76152C40.5608 3.39113 41.3039 3.72727 42.0532 3.72727C45.173 3.72727 47.7021 6.23041 47.7021 9.31818C47.7021 12.406 45.173 14.9091 42.0532 14.9091C41.3039 14.9091 40.5608 15.2452 40.1648 15.8748C40.1473 15.9027 40.1297 15.9305 40.112 15.9582Z"
+                                    fill="#E35B37"
+                                />
+                                <path
+                                    d="M47.8068 35.5752C47.1111 36.724 47.8661 38.5152 49.2193 38.5152H49.5851C54.7848 38.5152 59 34.3433 59 29.197C59 24.0507 54.7848 19.8788 49.5851 19.8788H49.2193C47.8661 19.8788 47.1111 21.6699 47.8068 22.8187C48.0919 23.2893 48.5949 23.6061 49.1493 23.6061H49.5851C52.7049 23.6061 55.234 26.1092 55.234 29.197C55.234 32.2847 52.7049 34.7879 49.5851 34.7879H49.1493C48.5949 34.7879 48.0919 35.1046 47.8068 35.5752Z"
+                                    fill="#E35B37"
+                                />
+                            </svg>
+                            <strong>+180</strong>
+                            <span>empresas atendidas</span>
+                        </div>
+                        <div>
+                            <svg viewBox="0 0 47 47" aria-hidden="true">
+                                <path
+                                    d="M13.859 12.0513C12.8606 12.0513 12.0513 12.8606 12.0513 13.859C12.0513 14.8573 12.8606 15.6667 13.859 15.6667H21.0897C22.0881 15.6667 22.8974 14.8573 22.8974 13.859C22.8974 12.8606 22.0881 12.0513 21.0897 12.0513H13.859Z"
+                                    fill="#E35B37"
+                                />
+                                <path
+                                    d="M13.859 21.6923C12.8606 21.6923 12.0513 22.5016 12.0513 23.5C12.0513 24.4984 12.8606 25.3077 13.859 25.3077H33.141C34.1394 25.3077 34.9487 24.4984 34.9487 23.5C34.9487 22.5016 34.1394 21.6923 33.141 21.6923H13.859Z"
+                                    fill="#E35B37"
+                                />
+                                <path
+                                    d="M13.859 31.3333C12.8606 31.3333 12.0513 32.1427 12.0513 33.141C12.0513 34.1394 12.8606 34.9487 13.859 34.9487H21.0897C22.0881 34.9487 22.8974 34.1394 22.8974 33.141C22.8974 32.1427 22.0881 31.3333 21.0897 31.3333H13.859Z"
+                                    fill="#E35B37"
+                                />
+                                <path
+                                    d="M34.2582 0.298217C31.5054 -0.000035 28.0356 -0.000019 23.6091 0H23.3909C18.9644 -0.000019 15.4946 -0.000035 12.7418 0.298217C9.93252 0.602579 7.65632 1.23483 5.71287 2.64683C4.53632 3.50165 3.50165 4.53632 2.64683 5.71287C1.23483 7.65632 0.602579 9.93252 0.298217 12.7418C-0.000035 15.4946 -0.000019 18.9644 0 23.3909V23.6091C-0.000019 28.0356 -0.000035 31.5054 0.298217 34.2582C0.602579 37.0675 1.23483 39.3437 2.64683 41.2871C3.50164 42.4637 4.53632 43.4984 5.71287 44.3532C7.65632 45.7652 9.93252 46.3974 12.7418 46.7018C15.4946 47 18.9643 47 23.3907 47H23.5265C26.3226 47 28.7266 47 30.7927 46.9292C35.3081 46.7745 38.627 46.2859 41.2871 44.3532C42.4637 43.4984 43.4984 42.4637 44.3532 41.2871C46.2859 38.627 46.7745 35.3081 46.9292 30.7927C47 28.7266 47 26.3226 47 23.5265V23.3909C47 18.9645 47 15.4946 46.7018 12.7418C46.3974 9.93252 45.7652 7.65632 44.3532 5.71287C43.4984 4.53632 42.4637 3.50164 41.2871 2.64683C39.3437 1.23483 37.0675 0.602579 34.2582 0.298217ZM7.83794 5.57174C9.06236 4.68214 10.6296 4.1636 13.1312 3.89257C15.6666 3.61787 18.9408 3.61539 23.5 3.61539C28.0592 3.61539 31.3334 3.61787 33.8688 3.89257C36.3704 4.1636 37.9376 4.68214 39.1621 5.57174C40.0317 6.20356 40.7964 6.96832 41.4283 7.83794C42.3179 9.06236 42.8364 10.6296 43.1074 13.1312C43.3821 15.6666 43.3846 18.9408 43.3846 23.5C43.3846 25.5447 43.3845 27.3366 43.3585 28.9275C42.2145 28.938 41.3723 28.9736 40.614 29.0937C34.6839 30.0329 30.0329 34.6839 29.0937 40.614C28.9736 41.3723 28.938 42.2145 28.9275 43.3585C27.3366 43.3845 25.5447 43.3846 23.5 43.3846C18.9408 43.3846 15.6666 43.3821 13.1312 43.1074C10.6296 42.8364 9.06236 42.3179 7.83794 41.4283C6.96832 40.7964 6.20356 40.0317 5.57174 39.1621C4.68214 37.9376 4.1636 36.3704 3.89257 33.8688C3.61787 31.3334 3.61539 28.0592 3.61539 23.5C3.61539 18.9408 3.61787 15.6666 3.89257 13.1312C4.1636 10.6296 4.68214 9.06236 5.57174 7.83794C6.20356 6.96832 6.96832 6.20356 7.83794 5.57174ZM41.1796 32.6646C41.6738 32.5863 42.246 32.5564 43.2221 32.5452C42.996 35.8239 42.478 37.7172 41.4283 39.1621C40.7964 40.0317 40.0317 40.7964 39.1621 41.4283C37.7172 42.478 35.8239 42.996 32.5452 43.2221C32.5564 42.246 32.5863 41.6738 32.6646 41.1796C33.3588 36.7964 36.7964 33.3588 41.1796 32.6646Z"
+                                    fill="#E35B37"
+                                    fill-rule="evenodd"
+                                    clip-rule="evenodd"
+                                />
+                            </svg>
+                            <strong>+300</strong>
+                            <span>projetos concluídos</span>
+                        </div>
+                        <div>
+                            <svg viewBox="0 0 54 44" aria-hidden="true">
+                                <path
+                                    d="M4.46154 25.7751H11.1538C12.6939 25.7751 13.9423 27.0236 13.9423 28.5636V38.6021C13.9423 40.1421 12.6939 41.3905 11.1538 41.3905H4.46154C2.92151 41.3905 1.67308 40.1421 1.67308 38.6021V28.5636C1.67308 27.0236 2.92151 25.7751 4.46154 25.7751Z"
+                                    fill="none"
+                                    stroke="#E35B37"
+                                    stroke-width="3.34615"
+                                />
+                                <path
+                                    d="M22.2965 14.6212H28.9888C30.5288 14.6212 31.7773 15.8696 31.7773 17.4097V38.602C31.7773 40.142 30.5288 41.3904 28.9888 41.3904H22.2965C20.7565 41.3904 19.508 40.142 19.508 38.602V17.4097C19.508 15.8696 20.7565 14.6212 22.2965 14.6212Z"
+                                    fill="none"
+                                    stroke="#E35B37"
+                                    stroke-width="3.34615"
+                                />
+                                <path
+                                    d="M40.1315 3.46739H46.8238C48.3638 3.46739 49.6122 4.71583 49.6122 6.25585V38.602C49.6122 40.142 48.3638 41.3905 46.8238 41.3905H40.1315C38.5914 41.3905 37.343 40.142 37.343 38.602V6.25585C37.343 4.71583 38.5914 3.46739 40.1315 3.46739Z"
+                                    fill="none"
+                                    stroke="#E35B37"
+                                    stroke-width="3.34615"
+                                />
+                            </svg>
+                            <strong>+8</strong>
+                            <span>anos de mercado</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="agency-gallery">
+                    <button
+                        class="agency-gallery__previous"
+                        type="button"
+                        aria-label="Ver foto anterior da agência"
+                    >
+                        <Icon name="lucide:chevron-left" aria-hidden="true" />
+                    </button>
+                    <div
+                        class="agency__mosaic"
+                        role="region"
+                        aria-roledescription="carrossel"
+                        aria-label="Fotos da agência ALUME"
+                        tabindex="0"
+                    >
+                        <picture class="mosaic-one">
+                            <source media="(max-width: 600px)" srcset={mobileAgency.src} />
+                            <Image
+                                quality={90}
+                                widths={[320, 640, 960, 1280, 1920]}
+                                sizes="(max-width: 600px) 68vw, (max-width: 1200px) 60vw, 45vw"
+                                src={agencyPhotos[0]}
+                                alt="Sala de reunião da ALUME"
+                            />
+                        </picture>
+                        <div class="agency__mosaic-bottom">
+                            <Image
+                                quality={90}
+                                widths={[320, 640, 960, 1280, 1920]}
+                                sizes="(max-width: 600px) 76vw, (max-width: 1200px) 23vw, 14vw"
+                                src={agencyPhotos[1]}
+                                alt="Espaço de trabalho da equipe"
+                                class="mosaic-two"
+                            />
+                            <Image
+                                quality={90}
+                                widths={[320, 640, 960, 1280, 1920]}
+                                sizes="(max-width: 600px) 76vw, (max-width: 1200px) 23vw, 14vw"
+                                src={agencyPhotos[2]}
+                                alt="Equipe ALUME reunida"
+                                class="mosaic-three"
+                            />
+                            <Image
+                                quality={90}
+                                widths={[320, 640, 960, 1280, 1920]}
+                                sizes="(max-width: 600px) 76vw, (max-width: 1200px) 23vw, 14vw"
+                                src={agencyPhotos[3]}
+                                alt="Planejamento de ideias para marcas"
+                                class="mosaic-four"
+                            />
+                        </div>
+                    </div>
+                    <button
+                        class="agency-gallery__next"
+                        type="button"
+                        aria-label="Ver próxima foto da agência"
+                    >
+                        <Icon name="lucide:chevron-right" aria-hidden="true" />
+                    </button>
+                </div>
+            </Container>
+        </section>
+
+        <section class="impact">
+            <div class="impact__frame">
+                <picture>
+                    <source media="(max-width: 600px)" srcset={mobileImpact.src} />
+                    <Image
+                        quality={90}
+                        widths={[480, 768, 1280, 1920, 2560, 3200, 3840]}
+                        sizes="100vw"
+                        src={impactPhoto}
+                        alt=""
+                        class="impact__image section-artwork"
+                    />
+                </picture>
+            </div>
+            <Container class="impact__inner mx-auto w-17/20 max-w-7xl">
+                <h2>
+                    Para onde sua
+                    <br />
+                    <em>marca vai agora</em>?
+                </h2>
+                <p>A próxima etapa pede mais intenção, mais presença e menos piloto automático.</p>
+            </Container>
+        </section>
+
+        <section class="solutions section-paper" id="solucoes">
+            <Container class="mx-auto w-17/20 max-w-7xl">
+                <div class="section-heading">
+                    <div>
+                        <SectionLabel
+                            number="03"
+                            title="Soluções"
+                            class="eyebrow eyebrow--dark"
+                            theme="dark"
+                        />
+                        <h2>
+                            Comunicação em{' '}
+                            <em>
+                                todos os
+                                <br class="home-mobile-break" /> pontos
+                            </em>{' '}
+                            de contato.
+                        </h2>
+                    </div>
+                    <p>
+                        Sua marca precisa ser lembrada na tela, no papel, na campanha, no conteúdo e
+                        na experiência.
+                    </p>
+                </div>
+                <div class="solution-grid">
+                    <article class="solution-card">
+                        <picture>
+                            <source media="(max-width: 600px)" srcset={mobileOnline.src} />
+                            <Image
+                                quality={90}
+                                widths={[320, 640, 960, 1280, 1920]}
+                                sizes="(max-width: 720px) 88vw, (max-width: 1200px) 60vw, 45vw"
+                                src={solutionOnline}
+                                alt="Comunicação digital e redes sociais"
+                            />
+                        </picture>
+                        <div>
+                            <span>
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="30"
+                                    height="30"
+                                    viewBox="0 0 50 50"
+                                    fill="none"
+                                >
+                                    <rect
+                                        x="0.5"
+                                        y="0.5"
+                                        width="49"
+                                        height="49"
+                                        rx="9.5"
+                                        stroke="#E35B37"
+                                    />
+                                    <path
+                                        d="M31 28.75C31.4142 28.75 31.75 28.4142 31.75 28C31.75 27.5858 31.4142 27.25 31 27.25L25 27.25C24.5858 27.25 24.25 27.5858 24.25 28C24.25 28.4142 24.5858 28.75 25 28.75L31 28.75Z"
+                                        fill="#E35B37"
+                                    />
+                                    <path
+                                        d="M31.3451 14.3206C30.4807 14.25 29.4053 14.25 28.0336 14.25H21.9664C20.5947 14.25 19.5193 14.25 18.6549 14.3206C17.7748 14.3925 17.0477 14.5414 16.3896 14.8767C15.3076 15.428 14.428 16.3076 13.8767 17.3896C13.5414 18.0477 13.3925 18.7748 13.3206 19.6549C13.25 20.5193 13.25 21.5947 13.25 22.9664V23.0336C13.25 24.4053 13.25 25.4807 13.3206 26.3451C13.3925 27.2252 13.5414 27.9523 13.8767 28.6104C14.428 29.6924 15.3076 30.572 16.3896 31.1233C17.0477 31.4586 17.7748 31.6075 18.6549 31.6794C19.5193 31.75 20.5947 31.75 21.9664 31.75H24.25V33.584C23.6256 33.6276 23.0041 33.7259 22.3927 33.8787L20.8181 34.2724C20.4163 34.3729 20.1719 34.7801 20.2724 35.1819C20.3729 35.5837 20.7801 35.8281 21.1819 35.7276L22.7565 35.3339C23.493 35.1498 24.2465 35.0578 25 35.0578C25.7535 35.0578 26.507 35.1498 27.2435 35.3339L28.8181 35.7276C29.2199 35.8281 29.6271 35.5837 29.7276 35.1819C29.8281 34.7801 29.5837 34.3729 29.1819 34.2724L27.6073 33.8787C26.9959 33.7259 26.3744 33.6276 25.75 33.584V31.75H28.0336C29.4053 31.75 30.4807 31.75 31.3451 31.6794C32.2252 31.6075 32.9523 31.4586 33.6104 31.1233C34.6924 30.572 35.572 29.6924 36.1233 28.6104C36.4586 27.9523 36.6075 27.2252 36.6794 26.3451C36.75 25.4807 36.75 24.4053 36.75 23.0336V22.9664C36.75 21.5947 36.75 20.5193 36.6794 19.6549C36.6075 18.7748 36.4586 18.0477 36.1233 17.3896C35.572 16.3076 34.6924 15.428 33.6104 14.8767C32.9523 14.5414 32.2252 14.3925 31.3451 14.3206ZM31.2229 30.1844C30.4268 30.2494 29.4125 30.25 28 30.25H22C20.5875 30.25 19.5732 30.2494 18.7771 30.1844C17.9897 30.12 17.482 29.9964 17.0705 29.7868C16.2709 29.3793 15.6207 28.7291 15.2132 27.9295C15.0036 27.518 14.88 27.0103 14.8156 26.2229C14.7506 25.4268 14.75 24.4125 14.75 23C14.75 21.5875 14.7506 20.5732 14.8156 19.7771C14.88 18.9897 15.0036 18.482 15.2132 18.0705C15.6207 17.2709 16.2709 16.6207 17.0705 16.2132C17.482 16.0036 17.9897 15.88 18.7771 15.8156C19.5732 15.7506 20.5875 15.75 22 15.75H28C29.4125 15.75 30.4268 15.7506 31.2229 15.8156C32.0103 15.88 32.518 16.0036 32.9295 16.2132C33.7291 16.6207 34.3793 17.2709 34.7868 18.0705C34.9964 18.482 35.12 18.9897 35.1844 19.7771C35.2494 20.5732 35.25 21.5875 35.25 23C35.25 24.4125 35.2494 25.4268 35.1844 26.2229C35.12 27.0103 34.9964 27.518 34.7868 27.9295C34.3793 28.7291 33.7291 29.3793 32.9295 29.7868C32.518 29.9964 32.0103 30.12 31.2229 30.1844Z"
+                                        fill-rule="evenodd"
+                                        clip-rule="evenodd"
+                                        fill="#E35B37"
+                                    />
+                                    <path
+                                        d="M21 28C21 28.5523 20.5523 29 20 29C19.4477 29 19 28.5523 19 28C19 27.4477 19.4477 27 20 27C20.5523 27 21 27.4477 21 28Z"
+                                        fill="#E35B37"
+                                    />
+                                </svg>
+                            </span>
+                            <h3>Online</h3>
+                            <p>
+                                Redes sociais, tráfego pago, sites, campanhas e conteúdos digitais.
+                            </p>
+                        </div>
+                    </article>
+                    <article class="solution-card">
+                        <picture>
+                            <source media="(max-width: 600px)" srcset={mobileOffline.src} />
+                            <Image
+                                quality={90}
+                                widths={[320, 640, 960, 1280, 1920]}
+                                sizes="(max-width: 720px) 88vw, (max-width: 1200px) 60vw, 45vw"
+                                src={solutionExperience}
+                                alt="Materiais de identidade visual ALUME"
+                            />
+                        </picture>
+                        <div>
+                            <span>
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="30"
+                                    height="30"
+                                    viewBox="0 0 50 50"
+                                    fill="none"
+                                >
+                                    <rect
+                                        x="0.5"
+                                        y="0.5"
+                                        width="49"
+                                        height="49"
+                                        rx="9.5"
+                                        stroke="#E35B37"
+                                    />
+                                    <path
+                                        d="M21 20.25C20.5858 20.25 20.25 20.5858 20.25 21C20.25 21.4142 20.5858 21.75 21 21.75H24C24.4142 21.75 24.75 21.4142 24.75 21C24.75 20.5858 24.4142 20.25 24 20.25H21Z"
+                                        fill="#E35B37"
+                                    />
+                                    <path
+                                        d="M21 24.25C20.5858 24.25 20.25 24.5858 20.25 25C20.25 25.4142 20.5858 25.75 21 25.75H29C29.4142 25.75 29.75 25.4142 29.75 25C29.75 24.5858 29.4142 24.25 29 24.25H21Z"
+                                        fill="#E35B37"
+                                    />
+                                    <path
+                                        d="M21 28.25C20.5858 28.25 20.25 28.5858 20.25 29C20.25 29.4142 20.5858 29.75 21 29.75H24C24.4142 29.75 24.75 29.4142 24.75 29C24.75 28.5858 24.4142 28.25 24 28.25H21Z"
+                                        fill="#E35B37"
+                                    />
+                                    <path
+                                        d="M29.4635 15.3737C28.3214 15.25 26.8818 15.25 25.0452 15.25H24.9548C23.1182 15.25 21.6786 15.25 20.5365 15.3737C19.3709 15.5 18.4266 15.7623 17.6202 16.3482C17.1321 16.7028 16.7028 17.1321 16.3482 17.6202C15.7623 18.4266 15.5 19.3709 15.3737 20.5365C15.25 21.6786 15.25 23.1182 15.25 24.9548V25.0452C15.25 26.8818 15.25 28.3214 15.3737 29.4635C15.5 30.6291 15.7623 31.5734 16.3482 32.3798C16.7028 32.8679 17.1321 33.2972 17.6202 33.6518C18.4266 34.2377 19.3709 34.5 20.5365 34.6263C21.6786 34.75 23.1182 34.75 24.9547 34.75H25.011C26.1711 34.75 27.1685 34.75 28.0257 34.7206C29.8991 34.6564 31.2761 34.4537 32.3798 33.6518C32.8679 33.2972 33.2972 32.8679 33.6518 32.3798C34.4537 31.2761 34.6564 29.8991 34.7206 28.0257C34.75 27.1685 34.75 26.1711 34.75 25.011V24.9547C34.75 23.1182 34.75 21.6786 34.6263 20.5365C34.5 19.3709 34.2377 18.4266 33.6518 17.6202C33.2972 17.1321 32.8679 16.7028 32.3798 16.3482C31.5734 15.7623 30.6291 15.5 29.4635 15.3737ZM18.5019 17.5617C19.0099 17.1926 19.6601 16.9775 20.698 16.865C21.75 16.751 23.1084 16.75 25 16.75C26.8916 16.75 28.25 16.751 29.302 16.865C30.3399 16.9775 30.9901 17.1926 31.4981 17.5617C31.8589 17.8238 32.1762 18.1411 32.4383 18.5019C32.8074 19.0099 33.0225 19.6601 33.135 20.698C33.249 21.75 33.25 23.1084 33.25 25C33.25 25.8483 33.25 26.5918 33.2392 27.2518C32.7645 27.2562 32.4151 27.271 32.1005 27.3208C29.6401 27.7105 27.7105 29.6401 27.3208 32.1005C27.271 32.4151 27.2562 32.7645 27.2518 33.2392C26.5918 33.25 25.8483 33.25 25 33.25C23.1084 33.25 21.75 33.249 20.698 33.135C19.6601 33.0225 19.0099 32.8074 18.5019 32.4383C18.1411 32.1762 17.8238 31.8589 17.5617 31.4981C17.1926 30.9901 16.9775 30.3399 16.865 29.302C16.751 28.25 16.75 26.8916 16.75 25C16.75 23.1084 16.751 21.75 16.865 20.698C16.9775 19.6601 17.1926 19.0099 17.5617 18.5019C17.8238 18.1411 18.1411 17.8238 18.5019 17.5617ZM32.3352 28.8023C32.5402 28.7699 32.7776 28.7575 33.1826 28.7528C33.0888 30.1131 32.8738 30.8986 32.4383 31.4981C32.1762 31.8589 31.8589 32.1762 31.4981 32.4383C30.8986 32.8738 30.1131 33.0888 28.7528 33.1826C28.7575 32.7776 28.7699 32.5402 28.8023 32.3352C29.0904 30.5166 30.5166 29.0904 32.3352 28.8023Z"
+                                        fill-rule="evenodd"
+                                        clip-rule="evenodd"
+                                        fill="#E35B37"
+                                    />
+                                </svg>
+                            </span>
+                            <h3>Offline</h3>
+                            <p>
+                                Materiais gráficos, aplicações da marca, fotografia, audiovisual e
+                                presença física.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </Container>
+        </section>
+
+        <section class="services" id="servicos">
+            <Container class="services__inner mx-auto w-17/20 max-w-7xl">
+                <div class="services__copy">
+                    <SectionLabel number="04" title="Serviços" class="eyebrow eyebrow--agency" />
+                    <h2>
+                        Serviços que
+                        <br />
+                        transformam{' '}
+                        <em>
+                            estratégia
+                            <br class="home-mobile-break" /> em presença.
+                        </em>
+                    </h2>
+                    <p class="services__lead">
+                        Soluções criativas e estratégicas para fortalecer marcas, conectar pessoas e
+                        gerar resultados.
+                    </p>
+                    <a class="button button--coral" href="/servicos/">
+                        Ver todos os serviços
+                        <Icon name="lucide:chevron-right" class="button-icon" aria-hidden="true" />
+                    </a>
+                </div>
+                <div class="service-list">
+                    <details name="homepage-services">
+                        <summary>Gestão de Mídias Sociais</summary>
+                        <div class="service-list__panel">
+                            <p>Redes sociais com planejamento, conteúdo e foco em resultados.</p>
+                            <Image
+                                quality={90}
+                                widths={[320, 640, 960, 1280, 1920]}
+                                sizes="(max-width: 720px) 88vw, (max-width: 1200px) 60vw, 45vw"
+                                src={solutionOnline}
+                                alt="Conteúdo digital para redes sociais"
+                            />
+                        </div>
+                    </details>
+                    <details name="homepage-services" open>
+                        <summary>Branding e Identidade Visual</summary>
+                        <div class="service-list__panel">
+                            <p>
+                                Marca e identidade visual para empresas que desejam ser
+                                reconhecidas.
+                            </p>
+                            <Image
+                                quality={90}
+                                widths={[320, 640, 960, 1280, 1920]}
+                                sizes="(max-width: 720px) 88vw, (max-width: 1200px) 60vw, 45vw"
+                                src={serviceBranding}
+                                alt="Materiais da identidade visual da ALUME"
+                            />
+                        </div>
+                    </details>
+                    <details name="homepage-services">
+                        <summary>Gestão de Mídias Sociais</summary>
+                        <div class="service-list__panel">
+                            <p>
+                                Estratégia digital para conectar marcas às pessoas e gerar
+                                resultados.
+                            </p>
+                            <Image
+                                quality={90}
+                                widths={[320, 640, 960, 1280, 1920]}
+                                sizes="(max-width: 720px) 88vw, (max-width: 1200px) 60vw, 45vw"
+                                src={solutionOnline}
+                                alt="Estratégia de comunicação digital"
+                            />
+                        </div>
+                    </details>
+                    <details name="homepage-services">
+                        <summary>Produção Audiovisual</summary>
+                        <div class="service-list__panel">
+                            <p>Vídeos e imagens para transformar ideias em movimento.</p>
+                            <Image
+                                quality={90}
+                                widths={[320, 640, 960, 1280, 1920]}
+                                sizes="(max-width: 720px) 88vw, (max-width: 1200px) 60vw, 45vw"
+                                src={agencyVideo}
+                                alt="Produção de conteúdo audiovisual"
+                            />
+                        </div>
+                    </details>
+                </div>
+            </Container>
+        </section>
+
+        <section class="portfolio" id="cases">
+            <Container class="mx-auto w-17/20 max-w-7xl">
+                <div class="section-heading section-heading--light">
+                    <div>
+                        <SectionLabel
+                            number="05"
+                            title="Portfólio · Cases"
+                            class="eyebrow eyebrow--agency"
+                            align="center"
+                        />
+                        <h2>
+                            Deixamos nosso
+                            <br />
+                            trabalho <em>falar por si só</em>.
+                        </h2>
+                    </div>
+                    <p>Projetos que mostram estratégia, criação e execução ganhando forma.</p>
+                </div>
+                <div class="case-grid">
+                    {cases.map(({ image, name, category }) => (
+                        <article class="case-card">
+                            <>
+                                <Image
+                                    quality={90}
+                                    widths={[320, 640, 960, 1280, 1920]}
+                                    sizes="(max-width: 720px) 88vw, (max-width: 1200px) 60vw, 45vw"
+                                    src={image}
+                                    alt={`Projeto ${name}`}
+                                    class="case-card__image"
+                                />
+                                <div>
+                                    <>
+                                        <strong style="color: #E35B37">{name}</strong>
+                                        <span>{category}</span>
+                                    </>
+                                </div>
+                                <img
+                                    src="/icons/portfolio-arrow.svg"
+                                    alt=""
+                                    aria-hidden="true"
+                                    class="case-card__icon"
+                                    width="21"
+                                    height="21"
+                                />
+                            </>
+                        </article>
+                    ))}
+                </div>
+                <a class="button button--outline" href="/cases">
+                    Ver portfólio completo{' '}
+                    <Icon name="lucide:chevron-right" class="button-icon" aria-hidden="true" />
+                </a>
+            </Container>
+        </section>
+
+        <section class="testimonials section-paper">
+            <Container class="testimonials__inner mx-auto w-17/20 max-w-7xl">
+                <div class="section-heading">
+                    <div>
+                        <SectionLabel
+                            number="06"
+                            title="Depoimento"
+                            class="eyebrow eyebrow--dark"
+                            theme="dark"
+                            align="center"
+                        />
+                        <h2>
+                            O que dizem sobre <em>nosso trabalho</em>
+                        </h2>
+                    </div>
+                    <p>
+                        Parcerias reais, resultados percebidos e marcas que crescem com estratégia.
+                    </p>
+                </div>
+                <HomeCarousel
+                    id="depoimentos-clientes"
+                    label="Depoimentos dos clientes"
+                    trackClass="quote-card"
+                >
+                    {testimonials.map(({ quote, company, author, logo }) => (
+                        <figure class="quote-card__text">
+                            <blockquote>“{quote}”</blockquote>
+                            <figcaption class="quote-card__author">
+                                {logo && (
+                                    <div class="quote-card__logo">
+                                        <img
+                                            src={logo.src}
+                                            width={logo.width}
+                                            height={logo.height}
+                                            alt=""
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
+                                    </div>
+                                )}
+                                <div class="quote-card__identity">
+                                    <strong>{author}</strong>
+                                    <span>{company}</span>
+                                </div>
+                            </figcaption>
+                        </figure>
+                    ))}
+                </HomeCarousel>
+            </Container>
+        </section>
+
+        <section class="contact" id="contato">
+            <Image
+                quality={90}
+                src={mobileAtmosphere}
+                alt=""
+                class="contact__ambient section-artwork"
+                widths={[780, 1280, 1920]}
+                sizes="max(92vw, 1062px)"
+            />
+            <picture>
+                <source media="(max-width: 600px)" srcset={mobileContact.src} />
+                <Image
+                    quality={90}
+                    widths={[480, 768, 1280, 1920, 2560, 3200, 3840]}
+                    sizes="100vw"
+                    src={contactPhoto}
+                    alt=""
+                    class="contact__image section-artwork"
+                />
+            </picture>
+            <Container class="contact__inner mx-auto w-17/20 max-w-7xl">
+                <h2>
+                    Seja <em>ousado</em>!
+                </h2>
+                <p>Se a sua marca está pronta para dar o próximo passo, comece por uma conversa.</p>
+                <a class="button button--coral" href={whatsapp} target="_blank" rel="noreferrer">
+                    Falar pelo WhatsApp{' '}
+                    <Icon name="brand-whatsapp" class="button-icon" aria-hidden="true" />
+                </a>
+            </Container>
+        </section>
+    </div>
+    <AlumeFooter slot="footer" variant="home" homepage />
+    <dialog id="agency-video-modal" class="video-modal" aria-label="Conheça a ALUME">
+        <div class="video-modal__panel">
+            <button class="video-modal__close" type="button" aria-label="Fechar vídeo">
+                ×
+            </button>
+            <iframe
+                title="Conheça a ALUME Marketing"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowfullscreen
+            ></iframe>
+        </div>
+    </dialog>
+</Layout>
+
+<script>
+    const modal = document.querySelector<HTMLDialogElement>('#agency-video-modal');
+    const opener = document.querySelector<HTMLButtonElement>('[data-video-open]');
+    const frame = modal?.querySelector('iframe');
+    if (modal && opener && frame) {
+        let overflow = '';
+        let closing = false;
+        const close = async () => {
+            if (closing || !modal.open) return;
+            closing = true;
+            frame.removeAttribute('src');
+            modal.classList.remove('is-visible');
+            await Promise.allSettled(
+                modal.getAnimations({ subtree: true }).map((animation) => animation.finished),
+            );
+            modal.close();
+        };
+        opener.addEventListener('click', () => {
+            overflow = document.body.style.overflow;
+            document.body.style.overflow = 'hidden';
+            modal.showModal();
+            frame.src = 'https://www.youtube-nocookie.com/embed/J-dv3JAmgQA?autoplay=1';
+            requestAnimationFrame(() => modal.classList.add('is-visible'));
+        });
+        modal.querySelector('button')?.addEventListener('click', close);
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) close();
+        });
+        modal.addEventListener('cancel', (event) => {
+            event.preventDefault();
+            close();
+        });
+        modal.addEventListener('close', () => {
+            frame.removeAttribute('src');
+            document.body.style.overflow = overflow;
+            closing = false;
+            opener.focus();
+        });
+        modal.addEventListener('keydown', (event) => {
+            if (event.key !== 'Tab') return;
+            const button = modal.querySelector('button');
+            if (event.shiftKey && document.activeElement === button) {
+                event.preventDefault();
+                frame.focus();
+            } else if (!event.shiftKey && document.activeElement === frame) {
+                event.preventDefault();
+                button?.focus();
+            }
+        });
+    }
+
+    document.querySelectorAll<HTMLElement>('.service-list').forEach((list) => {
+        const items = [...list.querySelectorAll<HTMLDetailsElement>('details')];
+        const animations = new Map<HTMLDetailsElement, Animation>();
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+        const setExpanded = (item: HTMLDetailsElement, expanded: boolean) => {
+            const startHeight = item.getBoundingClientRect().height;
+            animations.get(item)?.cancel();
+            animations.delete(item);
+            item.dataset.expanded = String(expanded);
+            item.open = expanded;
+            const endHeight = item.getBoundingClientRect().height;
+
+            if (reducedMotion.matches) {
+                delete item.dataset.animating;
+                return;
+            }
+
+            // Keep the content rendered until the closing animation finishes.
+            item.open = true;
+            item.dataset.animating = '';
+            const animation = item.animate(
+                [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+                { duration: 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+            );
+            animations.set(item, animation);
+            animation.onfinish = () => {
+                item.open = expanded;
+                delete item.dataset.animating;
+                animations.delete(item);
+            };
+        };
+
+        items.forEach((item) => {
+            // Manage exclusivity here so the previous panel can animate closed.
+            item.removeAttribute('name');
+            item.dataset.expanded = String(item.open);
+            item.querySelector('summary')?.addEventListener('click', (event) => {
+                event.preventDefault();
+                const expanded = item.dataset.expanded !== 'true';
+                if (expanded) {
+                    items.forEach((other) => {
+                        if (other !== item && other.dataset.expanded === 'true') {
+                            setExpanded(other, false);
+                        }
+                    });
+                }
+                setExpanded(item, expanded);
+            });
+        });
+        reducedMotion.addEventListener('change', () => {
+            if (!reducedMotion.matches) return;
+            items.forEach((item) => {
+                animations.get(item)?.cancel();
+                item.open = item.dataset.expanded === 'true';
+                delete item.dataset.animating;
+            });
+            animations.clear();
+        });
+    });
+
+    document.querySelectorAll<HTMLElement>('.agency-gallery').forEach((gallery) => {
+        const track = gallery.querySelector<HTMLElement>('.agency__mosaic');
+        const move = (direction: number) => {
+            const slide = track?.querySelector<HTMLElement>('img');
+            if (!track || !slide) return;
+            const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
+            track.scrollBy({
+                left: direction * (slide.getBoundingClientRect().width + gap),
+                behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+                    ? 'instant'
+                    : 'smooth',
+            });
+        };
+        gallery
+            .querySelector('button.agency-gallery__previous')
+            ?.addEventListener('click', () => move(-1));
+        gallery
+            .querySelector('button.agency-gallery__next')
+            ?.addEventListener('click', () => move(1));
+    });
+</script>

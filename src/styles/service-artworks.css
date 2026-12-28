@@ -1,0 +1,495 @@
+/* Image coordinates from the original Figma frames; no cover cropping or arbitrary transforms. */
+@media (min-width: 721px) {
+    .service-intro[data-service='branding'] {
+        --artwork-width: 83.85417;
+        --artwork-x: 18.38542;
+        --artwork-bottom: -0.83333;
+        --artwork-section-min: 39.94792vw;
+        --artwork-frame-ratio: 1920 / 767;
+    }
+    .service-listing[data-service='branding'] {
+        --artwork-width: 265.625;
+        --artwork-x: -79.32292;
+        --artwork-bottom: -50.78125;
+        --artwork-section-min: 81.82292vw;
+        --artwork-frame-ratio: 1920 / 1571;
+    }
+    .service-audience[data-service='branding'] {
+        --artwork-width: 73.90625;
+        --artwork-x: 16.51042;
+        --artwork-bottom: -3.85417;
+        --artwork-section-min: 34.01042vw;
+        --artwork-frame-ratio: 1920 / 653;
+    }
+    .service-method[data-service='branding'] {
+        --artwork-width: 124.21875;
+        --artwork-x: -8.95833;
+        --artwork-bottom: -7.5;
+        --artwork-section-min: 37.96875vw;
+        --artwork-frame-ratio: 1920 / 729;
+    }
+    .service-cta[data-service='branding'] {
+        --artwork-width: 316.73611;
+        --artwork-x: -132.56944;
+        --artwork-bottom: -93.88889;
+        --artwork-section-min: 33.90625vw;
+        --artwork-frame-ratio: 1440 / 651;
+    }
+    .service-intro[data-service='midia-social'] {
+        --artwork-width: 84.32292;
+        --artwork-x: 18.90625;
+        --artwork-bottom: -6.875;
+        --artwork-section-min: 40vw;
+        --artwork-frame-ratio: 1920 / 768;
+    }
+    .service-listing[data-service='midia-social'] {
+        --artwork-width: 265.625;
+        --artwork-x: -79.32292;
+        --artwork-bottom: -50.78125;
+        --artwork-section-min: 81.82292vw;
+        --artwork-frame-ratio: 1920 / 1571;
+    }
+    .service-audience[data-service='midia-social'] {
+        --artwork-width: 97.76042;
+        --artwork-x: 4.6875;
+        --artwork-bottom: -2.03125;
+        --artwork-section-min: 35.67708vw;
+        --artwork-frame-ratio: 1920 / 685;
+    }
+    .service-method[data-service='midia-social'] {
+        --artwork-width: 149.375;
+        --artwork-x: -36.77083;
+        --artwork-bottom: -7.1875;
+        --artwork-section-min: 38.4375vw;
+        --artwork-frame-ratio: 1920 / 738;
+    }
+    .service-cta[data-service='midia-social'] {
+        --artwork-width: 113.26389;
+        --artwork-x: -5.76389;
+        --artwork-bottom: -5.10417;
+        --artwork-section-min: 33.90625vw;
+        --artwork-frame-ratio: 1440 / 651;
+    }
+    .service-intro[data-service='trafego-pago'] {
+        --artwork-width: 101.09375;
+        --artwork-x: 1.5625;
+        --artwork-bottom: -8.48958;
+        --artwork-section-min: 39.89583vw;
+        --artwork-frame-ratio: 1920 / 766;
+    }
+    .service-listing[data-service='trafego-pago'] {
+        --artwork-width: 263.90625;
+        --artwork-x: -78.48958;
+        --artwork-bottom: -49.59225;
+        --artwork-section-min: 81.814vw;
+        --artwork-frame-ratio: 1920 / 1570.828857421875;
+    }
+    .service-audience[data-service='trafego-pago'] {
+        --artwork-width: 79.6875;
+        --artwork-x: 12.5;
+        --artwork-bottom: -4.58333;
+        --artwork-section-min: 35.67708vw;
+        --artwork-frame-ratio: 1920 / 685;
+    }
+    .service-method[data-service='trafego-pago'] {
+        --artwork-width: 148.17708;
+        --artwork-x: -39.42708;
+        --artwork-bottom: -9.63542;
+        --artwork-section-min: 38.22917vw;
+        --artwork-frame-ratio: 1920 / 734;
+    }
+    .service-cta[data-service='trafego-pago'] {
+        --artwork-width: 93.81944;
+        --artwork-x: 0;
+        --artwork-bottom: -7.63889;
+        --artwork-section-min: 33.90625vw;
+        --artwork-frame-ratio: 1440 / 651;
+    }
+    .service-intro[data-service='audiovisual'] {
+        --artwork-width: 105.83333;
+        --artwork-x: -1.14583;
+        --artwork-bottom: -0.05208;
+        --artwork-section-min: 42.70833vw;
+        --artwork-frame-ratio: 1920 / 820;
+    }
+    .service-listing[data-service='audiovisual'] {
+        --artwork-width: 263.90625;
+        --artwork-x: -78.48958;
+        --artwork-bottom: -49.59225;
+        --artwork-section-min: 81.814vw;
+        --artwork-frame-ratio: 1920 / 1570.828857421875;
+    }
+    .service-audience[data-service='audiovisual'] {
+        --artwork-width: 79.58333;
+        --artwork-x: 13.48958;
+        --artwork-bottom: -7.60417;
+        --artwork-section-min: 29.6875vw;
+        --artwork-frame-ratio: 1920 / 570;
+    }
+    .service-method[data-service='audiovisual'] {
+        --artwork-width: 141.82292;
+        --artwork-x: -39.89583;
+        --artwork-bottom: -15.67708;
+        --artwork-section-min: 35.26042vw;
+        --artwork-frame-ratio: 1920 / 677;
+    }
+    .service-cta[data-service='audiovisual'] {
+        --artwork-width: 85.69444;
+        --artwork-x: 0;
+        --artwork-bottom: -1.45833;
+        --artwork-section-min: 33.90625vw;
+        --artwork-frame-ratio: 1440 / 651;
+    }
+    .service-intro[data-service='consultoria'] {
+        --artwork-width: 98.02083;
+        --artwork-x: 4.01042;
+        --artwork-bottom: -8.17708;
+        --artwork-section-min: 39.47917vw;
+        --artwork-frame-ratio: 1920 / 758;
+    }
+    .service-listing[data-service='consultoria'] {
+        --artwork-width: 263.90625;
+        --artwork-x: -78.48958;
+        --artwork-bottom: -49.59225;
+        --artwork-section-min: 81.814vw;
+        --artwork-frame-ratio: 1920 / 1570.828857421875;
+    }
+    .service-audience[data-service='consultoria'] {
+        --artwork-width: 97.65625;
+        --artwork-x: 5.05208;
+        --artwork-bottom: -3.17708;
+        --artwork-section-min: 35.67708vw;
+        --artwork-frame-ratio: 1920 / 685;
+    }
+    .service-method[data-service='consultoria'] {
+        --artwork-width: 119.16667;
+        --artwork-x: -17.86458;
+        --artwork-bottom: -7.76042;
+        --artwork-section-min: 33.90625vw;
+        --artwork-frame-ratio: 1920 / 651;
+    }
+    .service-cta[data-service='consultoria'] {
+        --artwork-width: 92.98611;
+        --artwork-x: -3.33333;
+        --artwork-bottom: -7.63889;
+        --artwork-section-min: 33.90625vw;
+        --artwork-frame-ratio: 1440 / 651;
+    }
+    .service-intro[data-service='fotografia'] {
+        --artwork-width: 94.27083;
+        --artwork-x: 7.34375;
+        --artwork-bottom: -7.23958;
+        --artwork-section-min: 38.17708vw;
+        --artwork-frame-ratio: 1920 / 733;
+    }
+    .service-listing[data-service='fotografia'] {
+        --artwork-width: 263.90625;
+        --artwork-x: -78.48958;
+        --artwork-bottom: -49.59225;
+        --artwork-section-min: 81.814vw;
+        --artwork-frame-ratio: 1920 / 1570.828857421875;
+    }
+    .service-audience[data-service='fotografia'] {
+        --artwork-width: 82.29167;
+        --artwork-x: 11.30208;
+        --artwork-bottom: -9.84375;
+        --artwork-section-min: 29.11458vw;
+        --artwork-frame-ratio: 1920 / 559;
+    }
+    .service-method[data-service='fotografia'] {
+        --artwork-width: 105.67708;
+        --artwork-x: -5.67708;
+        --artwork-bottom: -2.5;
+        --artwork-section-min: 35.67708vw;
+        --artwork-frame-ratio: 1920 / 685;
+    }
+    .service-cta[data-service='fotografia'] {
+        --artwork-width: 84.72222;
+        --artwork-x: -4.30556;
+        --artwork-bottom: -1.18056;
+        --artwork-section-min: 33.90625vw;
+        --artwork-frame-ratio: 1440 / 651;
+    }
+    .service-intro[data-service='criacao-de-sites'] {
+        --artwork-width: 98.75;
+        --artwork-x: 4.11458;
+        --artwork-bottom: -6.25;
+        --artwork-section-min: 40.10417vw;
+        --artwork-frame-ratio: 1920 / 770;
+    }
+    .service-listing[data-service='criacao-de-sites'] {
+        --artwork-width: 263.90625;
+        --artwork-x: -78.48958;
+        --artwork-bottom: -49.59225;
+        --artwork-section-min: 81.814vw;
+        --artwork-frame-ratio: 1920 / 1570.828857421875;
+    }
+    .service-audience[data-service='criacao-de-sites'] {
+        --artwork-width: 97.60417;
+        --artwork-x: 5.26042;
+        --artwork-bottom: -2.5;
+        --artwork-section-min: 35.67708vw;
+        --artwork-frame-ratio: 1920 / 685;
+    }
+    .service-method[data-service='criacao-de-sites'] {
+        --artwork-width: 124.73958;
+        --artwork-x: -14.0625;
+        --artwork-bottom: -7.39583;
+        --artwork-section-min: 37.96875vw;
+        --artwork-frame-ratio: 1920 / 729;
+    }
+    .service-cta[data-service='criacao-de-sites'] {
+        --artwork-width: 89.79167;
+        --artwork-x: -8.47222;
+        --artwork-bottom: -2.77778;
+        --artwork-section-min: 33.90625vw;
+        --artwork-frame-ratio: 1440 / 651;
+    }
+}
+@media (max-width: 720px) {
+    .service-intro[data-service='branding'] {
+        --artwork-width: 197.1795;
+        --artwork-x: -90.51282;
+        --artwork-bottom: -0.358;
+        --artwork-section-min: 192.30769vw;
+        --artwork-frame-ratio: 390 / 750;
+    }
+    .service-listing[data-service='branding'] {
+        --artwork-width: 575.50612;
+        --artwork-x: -234.14263;
+        --artwork-bottom: -49.79226;
+        --artwork-section-min: 383.07692vw;
+        --artwork-frame-ratio: 390 / 1494;
+    }
+    .service-audience[data-service='branding'] {
+        --artwork-width: 197.27404;
+        --artwork-x: -90.04727;
+        --artwork-bottom: -11.02564;
+        --artwork-section-min: 191.79487vw;
+        --artwork-frame-ratio: 390 / 748;
+    }
+    .service-method[data-service='branding'] {
+        --artwork-width: 238.55009;
+        --artwork-x: -107.4359;
+        --artwork-bottom: -14.63734;
+        --artwork-section-min: 177.17949vw;
+        --artwork-frame-ratio: 390 / 691;
+    }
+    .service-cta[data-service='branding'] {
+        --artwork-width: 669.3193;
+        --artwork-x: -278.95862;
+        --artwork-bottom: -196.92366;
+        --artwork-section-min: 161.53846vw;
+        --artwork-frame-ratio: 358 / 630;
+    }
+    .service-intro[data-service='midia-social'] {
+        --artwork-width: 178.20513;
+        --artwork-x: -66.92308;
+        --artwork-bottom: -0.01863;
+        --artwork-section-min: 192.30769vw;
+        --artwork-frame-ratio: 390 / 750;
+    }
+    .service-listing[data-service='midia-social'] {
+        --artwork-width: 575.50612;
+        --artwork-x: -234.39904;
+        --artwork-bottom: -49.79226;
+        --artwork-section-min: 383.07692vw;
+        --artwork-frame-ratio: 390 / 1494;
+    }
+    .service-audience[data-service='midia-social'] {
+        --artwork-width: 268.05705;
+        --artwork-x: -120.05416;
+        --artwork-bottom: -10.76923;
+        --artwork-section-min: 191.53846vw;
+        --artwork-frame-ratio: 390 / 747;
+    }
+    .service-method[data-service='midia-social'] {
+        --artwork-width: 304.01089;
+        --artwork-x: -169.3154;
+        --artwork-bottom: -2.46858;
+        --artwork-section-min: 177.4359vw;
+        --artwork-frame-ratio: 390 / 692;
+    }
+    .service-cta[data-service='midia-social'] {
+        --artwork-width: 210.52072;
+        --artwork-x: 0;
+        --artwork-bottom: -1.998;
+        --artwork-section-min: 161.02564vw;
+        --artwork-frame-ratio: 358 / 628;
+    }
+    .service-intro[data-service='trafego-pago'] {
+        --artwork-width: 189.23077;
+        --artwork-x: -88.71795;
+        --artwork-bottom: -0.04432;
+        --artwork-section-min: 192.30769vw;
+        --artwork-frame-ratio: 390 / 750;
+    }
+    .service-listing[data-service='trafego-pago'] {
+        --artwork-width: 609.00747;
+        --artwork-x: -251.14986;
+        --artwork-bottom: -45.78206;
+        --artwork-section-min: 428.97436vw;
+        --artwork-frame-ratio: 390 / 1673;
+    }
+    .service-audience[data-service='trafego-pago'] {
+        --artwork-width: 198.71795;
+        --artwork-x: -87.69231;
+        --artwork-bottom: -9.50888;
+        --artwork-section-min: 191.53846vw;
+        --artwork-frame-ratio: 390 / 747;
+    }
+    .service-method[data-service='trafego-pago'] {
+        --artwork-width: 277.94875;
+        --artwork-x: -160.76923;
+        --artwork-bottom: -7.98845;
+        --artwork-section-min: 177.4359vw;
+        --artwork-frame-ratio: 390 / 692;
+    }
+    .service-cta[data-service='trafego-pago'] {
+        --artwork-width: 184.13551;
+        --artwork-x: -0.02865;
+        --artwork-bottom: -0.55866;
+        --artwork-section-min: 161.02564vw;
+        --artwork-frame-ratio: 358 / 628;
+    }
+    .service-intro[data-service='audiovisual'] {
+        --artwork-width: 229.23077;
+        --artwork-x: -121.53846;
+        --artwork-bottom: -0.00977;
+        --artwork-section-min: 192.30769vw;
+        --artwork-frame-ratio: 390 / 750;
+    }
+    .service-listing[data-service='audiovisual'] {
+        --artwork-width: 609.00747;
+        --artwork-x: -251.14986;
+        --artwork-bottom: -45.78206;
+        --artwork-section-min: 428.97436vw;
+        --artwork-frame-ratio: 390 / 1673;
+    }
+    .service-audience[data-service='audiovisual'] {
+        --artwork-width: 230.76923;
+        --artwork-x: -106.66667;
+        --artwork-bottom: -16.47681;
+        --artwork-section-min: 191.53846vw;
+        --artwork-frame-ratio: 390 / 747;
+    }
+    .service-method[data-service='audiovisual'] {
+        --artwork-width: 251.57292;
+        --artwork-x: -134.88902;
+        --artwork-bottom: -6.41025;
+        --artwork-section-min: 177.4359vw;
+        --artwork-frame-ratio: 390 / 692;
+    }
+    .service-cta[data-service='audiovisual'] {
+        --artwork-width: 191.08401;
+        --artwork-x: -9.08949;
+        --artwork-bottom: -1.11732;
+        --artwork-section-min: 161.02564vw;
+        --artwork-frame-ratio: 358 / 628;
+    }
+    .service-intro[data-service='consultoria'] {
+        --artwork-width: 203.33332;
+        --artwork-x: -100.51282;
+        --artwork-bottom: -7.47429;
+        --artwork-section-min: 192.30769vw;
+        --artwork-frame-ratio: 390 / 750;
+    }
+    .service-listing[data-service='consultoria'] {
+        --artwork-width: 575.50612;
+        --artwork-x: -234.39904;
+        --artwork-bottom: -49.79226;
+        --artwork-section-min: 383.07692vw;
+        --artwork-frame-ratio: 390 / 1494;
+    }
+    .service-audience[data-service='consultoria'] {
+        --artwork-width: 247.54745;
+        --artwork-x: -109.28655;
+        --artwork-bottom: -5.64102;
+        --artwork-section-min: 191.53846vw;
+        --artwork-frame-ratio: 390 / 747;
+    }
+    .service-method[data-service='consultoria'] {
+        --artwork-width: 342.30769;
+        --artwork-x: -216.92308;
+        --artwork-bottom: -32.82967;
+        --artwork-section-min: 177.4359vw;
+        --artwork-frame-ratio: 390 / 692;
+    }
+    .service-cta[data-service='consultoria'] {
+        --artwork-width: 222.6257;
+        --artwork-x: -7.5419;
+        --artwork-bottom: -18.79201;
+        --artwork-section-min: 161.02564vw;
+        --artwork-frame-ratio: 358 / 628;
+    }
+    .service-intro[data-service='fotografia'] {
+        --artwork-width: 225.64104;
+        --artwork-x: -108.97436;
+        --artwork-bottom: -14.13631;
+        --artwork-section-min: 192.30769vw;
+        --artwork-frame-ratio: 390 / 750;
+    }
+    .service-listing[data-service='fotografia'] {
+        --artwork-width: 575.50612;
+        --artwork-x: -234.39904;
+        --artwork-bottom: -49.79226;
+        --artwork-section-min: 383.07692vw;
+        --artwork-frame-ratio: 390 / 1494;
+    }
+    .service-audience[data-service='fotografia'] {
+        --artwork-width: 230.07711;
+        --artwork-x: -101.57702;
+        --artwork-bottom: -15.89743;
+        --artwork-section-min: 191.53846vw;
+        --artwork-frame-ratio: 390 / 747;
+    }
+    .service-method[data-service='fotografia'] {
+        --artwork-width: 270.35369;
+        --artwork-x: -143.12556;
+        --artwork-bottom: 0;
+        --artwork-section-min: 177.4359vw;
+        --artwork-frame-ratio: 390 / 692;
+    }
+    .service-cta[data-service='fotografia'] {
+        --artwork-width: 185.12815;
+        --artwork-x: -6.39089;
+        --artwork-bottom: -6.14525;
+        --artwork-section-min: 161.02564vw;
+        --artwork-frame-ratio: 358 / 628;
+    }
+    .service-intro[data-service='criacao-de-sites'] {
+        --artwork-width: 201.02564;
+        --artwork-x: -100.51282;
+        --artwork-bottom: -5.92749;
+        --artwork-section-min: 192.30769vw;
+        --artwork-frame-ratio: 390 / 750;
+    }
+    .service-listing[data-service='criacao-de-sites'] {
+        --artwork-width: 575.50612;
+        --artwork-x: -234.39904;
+        --artwork-bottom: -49.79226;
+        --artwork-section-min: 383.07692vw;
+        --artwork-frame-ratio: 390 / 1494;
+    }
+    .service-audience[data-service='criacao-de-sites'] {
+        --artwork-width: 240.25641;
+        --artwork-x: -107.17949;
+        --artwork-bottom: -5.96154;
+        --artwork-section-min: 191.53846vw;
+        --artwork-frame-ratio: 390 / 747;
+    }
+    .service-method[data-service='criacao-de-sites'] {
+        --artwork-width: 405.93972;
+        --artwork-x: -245.02114;
+        --artwork-bottom: -46.66667;
+        --artwork-section-min: 177.4359vw;
+        --artwork-frame-ratio: 390 / 692;
+    }
+    .service-cta[data-service='criacao-de-sites'] {
+        --artwork-width: 183.14286;
+        --artwork-x: -13.63847;
+        --artwork-bottom: -5.02793;
+        --artwork-section-min: 161.02564vw;
+        --artwork-frame-ratio: 358 / 628;
+    }
+}

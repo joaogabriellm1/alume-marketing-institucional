@@ -1,0 +1,305 @@
+---
+import SectionLabel from '@/components/sections/SectionLabel.astro';
+import { Image } from 'astro:assets';
+import BrandPageShell from '@/components/layout/BrandPageShell.astro';
+import BrandHero from '@/components/sections/BrandHero.astro';
+import Container from '@/components/layout/Container.astro';
+import { services } from '@/data/services';
+import hero from '@/assets/images/alume/services-hero.webp';
+import ctaImage from '@/assets/images/alume/services-cta.webp';
+import { Icon } from 'astro-icon/components';
+---
+
+<BrandPageShell
+    title="Serviços | ALUME Marketing"
+    description="Estratégia e criação para marcas com mais presença."
+>
+    <BrandHero
+        image={hero}
+        title="Estratégia e criação para marcas com mais presença."
+        titleLines={['Estratégia e criação', 'para marcas com', 'mais presença.']}
+        mobileTitleLines={['Estratégia e', 'criação para', 'marcas com', 'mais presença.']}
+        variant="services"
+        titleBefore="Estratégia e criação para"
+        titleAccent="marcas com mais presença"
+        description="A ALUME reúne estratégia, criação, mídia, conteúdo, design e audiovisual para marcas que precisam aparecer melhor, no digital e fora dele."
+        action="Conheça as soluções"
+    />
+    {services.map((service, index) => (
+        <section
+            class:list={[
+                'service-band',
+                index % 2 === 1 && 'service-band--dark',
+                service.slug === 'criacao-de-sites' && 'service-band--websites',
+            ]}
+            id={index === 0 ? 'conteudo' : undefined}
+            data-service={service.slug}
+        >
+            <Container class="service-band__inner mx-auto w-17/20 max-w-7xl">
+                <>
+                    <div class="service-band__copy">
+                        <>
+                            <SectionLabel
+                                number={String(index + 1).padStart(2, '0')}
+                                title="Serviço"
+                                class="brand-kicker"
+                                theme={index % 2 === 1 ? 'dark' : 'light'}
+                            />
+                            <h2>
+                                {service.bandTitle}
+                                <em>{service.bandAccent}</em>
+                            </h2>
+                            <p>{service.bandDescription}</p>
+                            <a class="brand-button" href={`/servicos/${service.slug}/`}>
+                                Conhecer {service.shortTitle}
+                                <Icon name="lucide:chevron-right" aria-hidden="true" />
+                            </a>
+                        </>
+                    </div>
+                    <div class="service-band__visual">
+                        <a
+                            class="service-band__media"
+                            href={`/servicos/${service.slug}/`}
+                            aria-label={`Conhecer ${service.shortTitle}`}
+                        >
+                            <Image
+                                quality={90}
+                                widths={[480, 768, 1280, 1920, 2560, 3200, 3840]}
+                                sizes="(max-width: 720px) 300vw, 150vw"
+                                src={service.featureImage}
+                                alt=""
+                                class="section-artwork"
+                            />
+                        </a>
+                    </div>
+                </>
+            </Container>
+        </section>
+    ))}
+    <Container class="service-container">
+        <section class="services-callout">
+            <Image
+                quality={90}
+                widths={[320, 640, 960, 1280, 1920]}
+                sizes="(max-width: 720px) max(92vw, 1094px), 75vw"
+                src={ctaImage}
+                alt=""
+                class="section-artwork"
+            />
+            <div>
+                <h2>
+                    O próximo movimento da sua <em>marca começa aqui</em>.
+                </h2>
+                <p>Conte para a ALUME onde sua marca quer chegar.</p>
+                <a class="brand-button" href="https://wa.me/5534996829020">
+                    Falar pelo WhatsApp <Icon name="brand-whatsapp" aria-hidden="true" />
+                </a>
+            </div>
+        </section>
+    </Container>
+</BrandPageShell>
+<style>
+    .service-band {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        min-height: clamp(540px, 36.97917vw, 710px);
+        background: #faf8f5;
+        color: var(--color-brand-ink);
+    }
+    .service-band--dark {
+        background: #100e0c;
+        color: white;
+    }
+    .service-band__inner {
+        display: flex;
+        align-items: center;
+        width: var(--brand-content-width, 75%);
+        max-width: 1440px;
+        min-height: inherit;
+        padding-block: 90px;
+    }
+    .service-band__copy {
+        max-width: 650px;
+    }
+    .service-band__copy h2 {
+        margin: 0 0 30px;
+        font:
+            700 clamp(58px, 4.6875vw, 90px)/1 var(--font-display),
+            sans-serif;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+    }
+    .service-band__copy h2 em {
+        display: block;
+        color: var(--color-brand-accent);
+        font-style: normal;
+    }
+    .service-band--websites .service-band__copy h2 em {
+        display: inline;
+        margin-left: 0.15em;
+    }
+    .service-band__copy > p:not(.brand-kicker) {
+        max-width: 420px;
+        margin: 0 0 30px;
+        line-height: 1.4;
+    }
+    .service-band__media {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+    }
+    .service-band__visual {
+        display: contents;
+    }
+    .service-band__media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .service-band--dark .service-band__media img {
+        opacity: 0.6;
+    }
+    .service-container {
+        width: var(--brand-content-width, 75%);
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+    .services-callout {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        min-height: clamp(360px, 23.22917vw, 446px);
+        margin: clamp(75px, 7.8125vw, 150px) auto;
+        padding: 50px;
+        overflow: hidden;
+        border-radius: 50px;
+        background: #fcebe1;
+        color: var(--color-brand-ink);
+    }
+    .services-callout > img {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .services-callout > div {
+        max-width: 670px;
+    }
+    .services-callout h2 {
+        margin: 0;
+        font:
+            700 clamp(60px, 5.41667vw, 104px)/1 var(--font-display),
+            sans-serif;
+        letter-spacing: 0.025em;
+        text-transform: uppercase;
+    }
+    .services-callout h2 em {
+        color: var(--color-brand-accent);
+        font-style: normal;
+    }
+    .services-callout p {
+        margin: 30px 0;
+    }
+    @media (max-width: 1100px) and (min-width: 721px) {
+        .service-band__copy {
+            max-width: 55%;
+        }
+        .service-band__copy h2 {
+            font-size: clamp(46px, 5.2vw, 60px);
+        }
+        .service-band__copy > p:not(.brand-kicker) {
+            max-width: 320px;
+        }
+        .service-band__media::after {
+            position: absolute;
+            inset: 0;
+            content: '';
+            background: linear-gradient(90deg, #faf8f5 25%, transparent 75%);
+        }
+        .service-band--dark .service-band__media::after {
+            background: linear-gradient(90deg, #100e0c 25%, transparent 75%);
+        }
+    }
+    @media (max-width: 720px) {
+        .service-band {
+            min-height: 590px;
+        }
+        .service-band__inner {
+            width: 92%;
+            align-items: flex-start;
+            padding: 60px 0 330px;
+        }
+        .service-band__copy {
+            max-width: 100%;
+            position: relative;
+            z-index: 1;
+            --band-surface: #faf8f5;
+        }
+        .service-band--dark .service-band__copy {
+            --band-surface: #100e0c;
+        }
+        .service-band__copy::before {
+            position: absolute;
+            z-index: -1;
+            inset: 0 -4.34783% -40px;
+            background: linear-gradient(var(--band-surface) calc(100% - 40px), transparent);
+            pointer-events: none;
+            content: '';
+        }
+        .service-band__copy h2 {
+            margin-bottom: 25px;
+            font-size: clamp(42px, 13.84615vw, 54px);
+        }
+        .service-band__copy > p:not(.brand-kicker) {
+            max-width: 310px;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+        .service-band__media {
+            inset: auto 0 0;
+            height: 300px;
+        }
+        .service-band__media img {
+            object-position: right bottom;
+        }
+        .service-band__media::after {
+            position: absolute;
+            inset: 0;
+            content: '';
+            background: linear-gradient(#faf8f5, transparent 44px);
+        }
+        .service-band--dark .service-band__media::after {
+            background: linear-gradient(#100e0c, transparent 44px);
+        }
+        .service-container {
+            width: 92%;
+        }
+        .services-callout {
+            min-height: 570px;
+            align-items: flex-start;
+            margin: 75px auto;
+            padding: 35px 20px 300px;
+            border-radius: 26px;
+        }
+        .services-callout > img {
+            top: auto;
+            height: 55%;
+            object-position: 65% center;
+        }
+        .services-callout > div {
+            max-width: 245px;
+        }
+        .services-callout h2 {
+            max-width: 225px;
+            font-size: 48px;
+        }
+        .services-callout p {
+            margin: 20px 0;
+            font-size: 14px;
+        }
+    }
+</style>

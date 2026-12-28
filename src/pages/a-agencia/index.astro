@@ -1,0 +1,795 @@
+---
+import SectionLabel from '@/components/sections/SectionLabel.astro';
+import { Image } from 'astro:assets';
+import processUnderstanding from '@/assets/images/alume/agency-process-understanding.png';
+import processDirection from '@/assets/images/alume/agency-process-direction.png';
+import processCreation from '@/assets/images/alume/agency-process-creation.png';
+import processExecution from '@/assets/images/alume/agency-process-execution.png';
+import processTracking from '@/assets/images/alume/agency-process-tracking.png';
+import BrandPageShell from '@/components/layout/BrandPageShell.astro';
+import BrandHero from '@/components/sections/BrandHero.astro';
+import Container from '@/components/layout/Container.astro';
+import officeTeam from '@/assets/images/alume/agency-meeting.webp';
+import studioGroup from '@/assets/images/alume/agency-studio.png';
+import ideaImage from '@/assets/images/alume/agency-vision.webp';
+import ceo from '@/assets/images/alume/agency-leadership.webp';
+import pillarsBackground from '@/assets/images/alume/agency-pillars-background.webp';
+import strategyIcon from '@/assets/images/alume/agency-pillar-strategy-icon.png';
+import creationIcon from '@/assets/images/alume/agency-pillar-creation-icon.png';
+import productionIcon from '@/assets/images/alume/agency-pillar-production-icon.png';
+import presenceIcon from '@/assets/images/alume/agency-pillar-presence-icon.png';
+import strategyCard from '@/assets/images/alume/agency-pillar-strategy-card.webp';
+import creationCard from '@/assets/images/alume/agency-pillar-creation-card.webp';
+import productionCard from '@/assets/images/alume/agency-pillar-production-card.webp';
+import presenceCard from '@/assets/images/alume/agency-pillar-presence-card.webp';
+import areaIcon from '@/assets/images/alume/agency-area-icon.png';
+---
+
+<BrandPageShell
+    title="A Agência | ALUME Marketing"
+    description="Conheça a agência ALUME Marketing."
+>
+    <BrandHero
+        image={officeTeam}
+        mobileImage={officeTeam}
+        title="Por trás de toda marca forte, existe direção."
+        titleLines={['Por trás de toda', 'marca forte,', 'existe direção.']}
+        mobileTitleLines={['Por trás de toda', 'marca forte,', 'existe direção.']}
+        variant="agency"
+        titleBefore="Por trás de toda marca forte,"
+        titleAccent="existe direção"
+        description={[
+            'A ALUME nasceu para ajudar marcas que querem ser percebidas, lembradas e escolhidas.',
+            'Desde 2019, unimos marketing, criatividade, conteúdo, design e audiovisual para transformar comunicação em presença de mercado.',
+        ]}
+    />
+    <section id="conteudo" class="agency-intro">
+        <Container class="agency-container agency-intro__grid">
+            <Image
+                quality={90}
+                widths={[320, 640, 960, 1280, 1920]}
+                sizes="(max-width: 720px) 88vw, (max-width: 1200px) 60vw, 45vw"
+                src={studioGroup}
+                alt="Equipe da ALUME reunida em um projeto"
+            />
+            <div>
+                <SectionLabel number="01" title="Sobre ALUME" class="brand-kicker" />
+                <h2 class="brand-title">
+                    Não criamos para preencher espaço. <em>Criamos para mover marcas.</em>
+                </h2>
+                <p>
+                    A ALUME é uma agência 360 que pensa comunicação de forma completa: da estratégia
+                    ao conteúdo, da identidade à produção, do digital ao material físico.
+                </p>
+                <p>
+                    Antes de criar, escutamos. Antes de executar, planejamos. Antes de entregar,
+                    entendemos o que aquela comunicação precisa provocar.
+                </p>
+            </div>
+        </Container>
+    </section>
+    <section class="agency-idea">
+        <Image
+            quality={90}
+            widths={[480, 768, 1280, 1920, 2560, 3200]}
+            sizes="(max-width: 720px) max(100vw, 974px), 100vw"
+            src={ideaImage}
+            alt=""
+            class="section-artwork"
+        />
+        <Container class="agency-container">
+            <h2>
+                A ideia certa
+                <br />
+                <em>não nasce por acaso.</em>
+            </h2>
+            <p>
+                Ela nasce de escuta, estratégia e processo. É assim que a ALUME tira ideias do papel
+                e transforma comunicação em presença.
+            </p>
+        </Container>
+    </section>
+    <section class="agency-process">
+        <Container class="agency-container">
+            <SectionLabel
+                number="02"
+                title="Forma de trabalhar"
+                class="brand-kicker"
+                align="center"
+            />
+            <h2 class="brand-title">
+                Nosso processo <em>é direto</em>.
+            </h2>
+            <p class="agency-process__lead">
+                Entender o cenário, definir o caminho, criar com intenção, colocar no ar e
+                acompanhar o desempenho.
+            </p>
+            <div class="agency-process__grid">
+                {[
+                    {
+                        n: '01',
+                        icon: processUnderstanding,
+                        t: 'Entendimento',
+                        d: 'Antes de criar, entendemos o negócio, o público e o momento da marca.',
+                    },
+                    {
+                        n: '02',
+                        icon: processDirection,
+                        t: 'Direção',
+                        d: 'Organizamos ideias e definimos o caminho da comunicação.',
+                    },
+                    {
+                        n: '03',
+                        icon: processCreation,
+                        t: 'Criação',
+                        d: 'Transformamos estratégia em identidade, conteúdo, campanhas e experiências visuais.',
+                    },
+                    {
+                        n: '04',
+                        icon: processExecution,
+                        t: 'Execução',
+                        d: 'Colocamos as ideias em movimento com produção, design, mídia e conteúdo.',
+                    },
+                    {
+                        n: '05',
+                        icon: processTracking,
+                        t: 'Acompanhamento',
+                        d: 'Analisamos, ajustamos e mantemos a comunicação em evolução.',
+                    },
+                ].map((step) => (
+                    <article>
+                        <>
+                            <span>{step.n}</span>
+                            <Image
+                                quality={90}
+                                src={step.icon}
+                                alt=""
+                                class="agency-process__icon"
+                                widths={[68, 136]}
+                                sizes="(max-width: 720px) 40px, 68px"
+                            />
+                            <h3>{step.t}</h3>
+                            <p>{step.d}</p>
+                        </>
+                    </article>
+                ))}
+            </div>
+        </Container>
+    </section>
+    <section class="agency-pillars">
+        <Image
+            quality={90}
+            src={pillarsBackground}
+            alt=""
+            class="agency-pillars__background section-artwork"
+            widths={[1280, 1920, 2560]}
+            sizes="207vw"
+        />
+        <Container class="agency-container">
+            <SectionLabel number="03" title="O que nos move" class="brand-kicker" theme="dark" />
+            <h2 class="brand-title">
+                Marketing com direção, <br />
+                <em>presença e personalidade.</em>
+            </h2>
+            <p>
+                Marcas fortes não nascem no improviso. Elas precisam de consistência, criatividade e
+                direção.
+            </p>
+            <div class="agency-pillars__grid">
+                {[
+                    {
+                        t: 'Estratégia',
+                        d: 'Para entender onde a marca quer chegar.',
+                        icon: strategyIcon,
+                        background: strategyCard,
+                    },
+                    {
+                        t: 'Criação',
+                        d: 'Para transformar ideias em comunicação.',
+                        icon: creationIcon,
+                        background: creationCard,
+                    },
+                    {
+                        t: 'Produção',
+                        d: 'Para dar forma a conteúdos, campanhas, vídeos e materiais.',
+                        icon: productionIcon,
+                        background: productionCard,
+                    },
+                    {
+                        t: 'Presença',
+                        d: 'Para fazer a marca ser vista com mais força.',
+                        icon: presenceIcon,
+                        background: presenceCard,
+                    },
+                ].map((item) => (
+                    <article>
+                        <Image
+                            quality={90}
+                            src={item.background}
+                            alt=""
+                            class="agency-pillars__card-background"
+                            widths={[323, 646]}
+                            sizes="(max-width: 720px) 42vw, 20vw"
+                        />
+                        <>
+                            <Image
+                                quality={90}
+                                src={item.icon}
+                                alt=""
+                                class="agency-pillars__icon"
+                                widths={[68, 136, 204]}
+                                sizes="(max-width: 720px) 31px, 68px"
+                            />
+                            <h3>{item.t}</h3>
+                            <p>{item.d}</p>
+                        </>
+                    </article>
+                ))}
+            </div>
+        </Container>
+    </section>
+    <section class="agency-leadership">
+        <Container class="agency-container agency-leadership__grid">
+            <Image
+                quality={90}
+                widths={[320, 640, 960, 1280, 1920]}
+                sizes="(max-width: 720px) 88vw, (max-width: 1200px) 60vw, 45vw"
+                src={ceo}
+                alt="Marcus Vinicius Lúcio Ferreira, CEO da ALUME"
+            />
+            <div>
+                <SectionLabel
+                    number="04"
+                    title="Quem está à frente da ALUME"
+                    class="brand-kicker"
+                />
+                <h2 class="brand-title">
+                    Pessoas que pensam, <em>criam e fazem acontecer</em>.
+                </h2>
+                <h3>Marcus Vinicius Lúcio Ferreira</h3>
+                <p class="agency-leadership__role">CEO e Direção Estratégica</p>
+                <p>
+                    À frente da ALUME Marketing, Marcus conduz a agência com visão estratégica,
+                    experiência em gestão e olhar atento para o posicionamento das marcas.
+                </p>
+                <p>
+                    Sua trajetória conecta marketing, liderança e desenvolvimento de negócios, com
+                    foco em planejamento, criatividade e execução para empresas que querem crescer
+                    com mais presença e direção.
+                </p>
+                <div class="agency-area">
+                    <div class="agency-area__icon">
+                        <Image src={areaIcon} alt="" format="png" width={50} height={50} />
+                    </div>
+                    <div class="agency-area__copy">
+                        <b>Área de atuação:</b>
+                        <span>
+                            Estratégia, gestão, relacionamento com clientes e direção da agência.
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </Container>
+    </section>
+</BrandPageShell>
+<style>
+    .agency-container {
+        width: var(--brand-content-width, 75%);
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+    .agency-intro {
+        padding: clamp(85px, 10.9375vw, 210px) 0;
+        background: #faf8f5;
+    }
+    .agency-intro__grid,
+    .agency-leadership__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 610fr) minmax(0, 720fr);
+        gap: 7.64%;
+        align-items: center;
+    }
+    .agency-intro img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 610 / 485;
+        object-fit: cover;
+        border-radius: 22px;
+    }
+    .agency-intro h2 {
+        margin: 0 0 18px;
+        font-size: clamp(52px, 4.6875vw, 90px);
+    }
+    .agency-intro p:not(.brand-kicker) {
+        color: var(--color-brand-ink);
+        line-height: 1.4;
+        text-align: justify;
+    }
+    .agency-idea {
+        position: relative;
+        isolation: isolate;
+        min-height: 440px;
+        display: flex;
+        align-items: center;
+        color: white;
+        background: #100e0c;
+        overflow: hidden;
+    }
+    .agency-idea > img {
+        position: absolute;
+        z-index: -2;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 58%;
+    }
+    .agency-idea:after {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        content: '';
+        background: linear-gradient(90deg, #090807ed 0%, #090807b8 46%, #09080705 100%);
+    }
+    .agency-idea h2 {
+        max-width: 650px;
+        margin: 0;
+        font:
+            800 clamp(3.4rem, 6vw, 6rem)/1 var(--font-display),
+            Impact,
+            sans-serif;
+        text-transform: uppercase;
+    }
+    .agency-idea h2 em {
+        color: #e35b37;
+        font-style: normal;
+    }
+    .agency-idea p:last-child {
+        max-width: 450px;
+        line-height: 1.55;
+    }
+    .agency-process {
+        padding: clamp(75px, 7.8125vw, 150px) 0;
+        background: #fafafa;
+        text-align: center;
+    }
+    .agency-process > .agency-container > .brand-kicker,
+    .agency-pillars > .agency-container > .brand-kicker {
+        text-align: center;
+        justify-content: center;
+    }
+    .agency-process .brand-title,
+    .agency-pillars .brand-title {
+        margin: 0 auto;
+    }
+    .agency-process__lead {
+        max-width: 595px;
+        margin: 40px auto;
+        color: var(--color-brand-ink);
+    }
+    .agency-process__grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px;
+    }
+    .agency-process__grid article {
+        position: relative;
+        width: calc((100% - 80px) / 3);
+        min-height: clamp(300px, 21.875vw, 420px);
+        padding: clamp(35px, 2.60417vw, 50px) clamp(25px, 1.875vw, 36px);
+        border-radius: 30px;
+        background: #13110f;
+        color: #fff;
+        text-align: left;
+    }
+    .agency-process__grid article > span {
+        position: absolute;
+        top: 65px;
+        right: 30px;
+        color: #8c8580;
+        font:
+            700 clamp(60px, 4.58333vw, 88px)/1 var(--font-display),
+            Impact,
+            sans-serif;
+    }
+    .agency-process__grid h3 {
+        margin: 0 0 10px;
+        font-size: clamp(20px, 1.5625vw, 30px);
+    }
+    .agency-process__grid p {
+        margin: 0;
+        color: white;
+        font-size: clamp(16px, 1.09375vw, 21px);
+        line-height: 1.4;
+    }
+    .agency-process__icon {
+        display: block;
+        width: 68px;
+        height: 68px;
+        object-fit: contain;
+        margin-bottom: 50px;
+    }
+    .agency-leadership {
+        padding: clamp(80px, 7.8125vw, 150px) 0;
+        background: #f1f2f4;
+    }
+    .agency-leadership__grid > img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 592 / 660;
+        object-fit: cover;
+        object-position: center 25%;
+        border-radius: 18px;
+    }
+    .agency-leadership h3 {
+        margin: 0 0 10px;
+        font-size: clamp(20px, 1.5625vw, 30px);
+        font-weight: 700;
+    }
+    .agency-leadership h2 {
+        margin: 0 0 clamp(30px, 2.08333vw, 40px);
+        font-size: clamp(52px, 4.6875vw, 90px);
+    }
+    .agency-leadership p:not(.brand-kicker) {
+        margin: 0;
+        color: var(--color-brand-ink);
+        font-size: clamp(16px, 1.25vw, 24px);
+        font-weight: 400;
+        line-height: 1.3;
+        text-align: left;
+    }
+    .agency-leadership p + p {
+        margin-top: clamp(30px, 2.08333vw, 40px);
+    }
+    .agency-area {
+        display: grid;
+        grid-template-columns: 62px minmax(0, 1fr);
+        align-items: center;
+        gap: 10px;
+        margin-top: clamp(30px, 2.08333vw, 40px);
+        padding-top: clamp(30px, 2.08333vw, 40px);
+        border-top: 1px solid #bcb8b4;
+        color: var(--color-brand-accent-text);
+        font-size: clamp(16px, 1.25vw, 24px);
+        line-height: 1.3;
+    }
+    .agency-area__icon {
+        display: grid;
+        place-items: center;
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        background: rgb(227 91 55 / 10%);
+    }
+    .agency-area__icon img {
+        width: 50px;
+        height: 50px;
+    }
+    .agency-area__copy {
+        display: grid;
+        gap: 10px;
+        padding-left: 10px;
+        border-left: 1px solid #bcb8b4;
+    }
+    .agency-area span {
+        color: var(--color-brand-ink);
+    }
+    @media (max-width: 720px) {
+        .agency-area {
+            grid-template-columns: 50px minmax(0, 1fr);
+            gap: 12px;
+        }
+        .agency-area__icon {
+            width: 50px;
+            height: 50px;
+        }
+        .agency-area__icon img {
+            width: 28px;
+            height: 28px;
+        }
+        .agency-area__copy {
+            gap: 4px;
+            padding-left: 12px;
+        }
+        .agency-container {
+            width: 92%;
+        }
+        .agency-intro {
+            padding: 65px 0;
+        }
+        .agency-intro__grid,
+        .agency-leadership__grid {
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        .agency-intro img {
+            height: auto;
+        }
+        .agency-intro h2,
+        .agency-leadership h2 {
+            font-size: 54px;
+        }
+        .agency-idea {
+            min-height: 300px;
+        }
+        .agency-idea h2 {
+            font-size: 54px;
+        }
+        .agency-idea p:last-child {
+            max-width: 245px;
+        }
+        .agency-idea .brand-kicker {
+            display: none;
+        }
+        .agency-process {
+            padding: 70px 0;
+        }
+        .agency-process__grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            max-width: 260px;
+            margin-inline: auto;
+        }
+        .agency-process__grid article {
+            width: 100%;
+            min-height: 245px;
+            padding: 35px 25px;
+            border-radius: 18px;
+        }
+        .agency-process__icon {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 30px;
+        }
+        .agency-process__grid article > span {
+            top: 35px;
+            right: 18px;
+            font-size: 54px;
+        }
+        .agency-process__grid h3 {
+            font-size: 17px;
+        }
+        .agency-process__grid p {
+            font-size: 14px;
+        }
+        .agency-leadership {
+            padding: 65px 0;
+        }
+        .agency-leadership__grid > img {
+            height: 265px;
+            width: 225px;
+            margin-inline: auto;
+        }
+    }
+    .agency-pillars {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: clamp(75px, 7.8125vw, 150px) 0;
+        background: #100e0c;
+        color: white;
+    }
+    .agency-pillars__background {
+        position: absolute;
+        z-index: -1;
+        top: -45.24%;
+        left: -49.77%;
+        width: 206.47%;
+        height: auto;
+        max-width: none;
+        opacity: 0.35;
+    }
+    .agency-pillars > .agency-container {
+        width: var(--brand-content-width, 75%);
+        max-width: 1442px;
+    }
+    .agency-pillars > .agency-container > .brand-kicker {
+        justify-content: flex-start;
+        margin: 0 0 clamp(30px, 2.08333vw, 40px);
+        text-align: left;
+    }
+    .agency-pillars > .agency-container > .brand-kicker > span:first-child {
+        color: var(--color-brand-accent);
+    }
+    .agency-pillars .brand-title {
+        max-width: 766px;
+        margin: 0 0 clamp(30px, 2.08333vw, 40px);
+        color: white;
+        font-size: clamp(52px, 4.6875vw, 90px);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 0.03em;
+    }
+    .agency-pillars > .agency-container > p:not(.brand-kicker) {
+        max-width: 595px;
+        margin: 0;
+        color: white;
+        font-size: clamp(16px, 1.09375vw, 21px);
+        line-height: 1.45;
+    }
+    .agency-pillars__grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(24px, 2.60417vw, 50px);
+        margin-top: clamp(30px, 2.08333vw, 40px);
+    }
+    .agency-pillars__grid article {
+        position: relative;
+        isolation: isolate;
+        min-width: 0;
+        min-height: clamp(235px, 16.3021vw, 313px);
+        overflow: hidden;
+        padding: clamp(38px, 2.65625vw, 51px) clamp(24px, 2.1875vw, 42px)
+            clamp(26px, 1.82292vw, 35px);
+        border: 1px solid #b75230;
+        border-radius: clamp(26px, 1.82292vw, 35px);
+    }
+    .agency-pillars__grid article:nth-child(2) {
+        padding-top: clamp(40px, 2.76042vw, 53px);
+    }
+    .agency-pillars__grid article:nth-child(3) {
+        padding-top: clamp(28px, 1.92708vw, 37px);
+    }
+    .agency-pillars__grid article:nth-child(4) {
+        padding-top: clamp(44px, 3.07292vw, 59px);
+    }
+    .agency-pillars__card-background {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .agency-pillars__icon {
+        display: block;
+        width: clamp(51px, 3.54167vw, 68px);
+        height: clamp(51px, 3.54167vw, 68px);
+        margin-bottom: 15px;
+    }
+    .agency-pillars__grid h3 {
+        margin: 0 0 15px;
+        color: white;
+        font-size: clamp(20px, 1.5625vw, 30px);
+        line-height: 1;
+    }
+    .agency-pillars__grid p {
+        margin: 0;
+        color: white;
+        font-size: clamp(16px, 1.09375vw, 21px);
+        line-height: 1.45;
+    }
+    @media (min-width: 721px) and (max-width: 1100px) {
+        .agency-pillars > .agency-container {
+            width: 85%;
+        }
+        .agency-pillars__grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+    @media (max-width: 720px) {
+        .agency-pillars {
+            padding: 75px 0;
+        }
+        .agency-pillars__background {
+            top: 11.53%;
+            left: -147.8%;
+            width: 402.3%;
+        }
+        .agency-pillars > .agency-container {
+            width: 92%;
+        }
+        .agency-pillars > .agency-container > .brand-kicker {
+            margin-bottom: 30px;
+        }
+        .agency-pillars .brand-title {
+            max-width: 350px;
+            margin-bottom: 30px;
+            font-size: clamp(44px, 13.84615vw, 54px);
+            line-height: 1;
+            letter-spacing: 0.04em;
+        }
+        .agency-pillars .brand-title br {
+            display: none;
+        }
+        .agency-pillars > .agency-container > p:not(.brand-kicker) {
+            font-size: 16px;
+            line-height: 1.1;
+        }
+        .agency-pillars__grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .agency-pillars__grid article,
+        .agency-pillars__grid article:nth-child(n) {
+            min-height: 142px;
+            padding: 17px 19px;
+            border-radius: 18px;
+        }
+        .agency-pillars__grid article:first-child {
+            order: 2;
+        }
+        .agency-pillars__grid article:nth-child(2) {
+            order: 1;
+        }
+        .agency-pillars__grid article:nth-child(3) {
+            order: 3;
+            padding-top: 8px;
+            padding-bottom: 8px;
+        }
+        .agency-pillars__grid article:nth-child(4) {
+            order: 4;
+        }
+        .agency-pillars__icon {
+            width: 31px;
+            height: 31px;
+            margin-bottom: 7px;
+        }
+        .agency-pillars__grid h3 {
+            margin-bottom: 7px;
+            font-size: 16px;
+        }
+        .agency-pillars__grid p {
+            max-width: 110px;
+            font-size: 13.5px;
+            line-height: 1.18;
+        }
+        .agency-pillars__grid article:nth-child(3) p {
+            max-width: 125px;
+        }
+    }
+    @media (min-width: 721px) and (max-width: 1100px) {
+        .agency-intro,
+        .agency-leadership {
+            padding-block: 75px;
+        }
+        .agency-intro h2,
+        .agency-leadership h2 {
+            font-size: clamp(48px, 5.5vw, 64px);
+        }
+        .agency-intro p:not(.brand-kicker),
+        .agency-leadership p:not(.brand-kicker),
+        .agency-area {
+            font-size: 18px;
+        }
+        .agency-process__grid {
+            gap: 24px;
+        }
+        .agency-process__grid article {
+            width: calc((100% - 24px) / 2);
+            min-height: 320px;
+            padding: 32px;
+        }
+        .agency-process__grid article > span {
+            top: 32px;
+            right: 24px;
+            font-size: 64px;
+        }
+        .agency-process__icon {
+            width: 56px;
+            height: 56px;
+            margin-bottom: 30px;
+        }
+        .agency-pillars > .agency-container {
+            width: 90%;
+        }
+    }
+    @media (min-width: 721px) and (max-width: 900px) {
+        .agency-intro__grid,
+        .agency-leadership__grid {
+            grid-template-columns: 1fr;
+            gap: 36px;
+        }
+        .agency-intro__grid > img {
+            max-width: 600px;
+            margin-inline: auto;
+        }
+        .agency-leadership__grid > img {
+            width: 320px;
+            justify-self: center;
+        }
+    }
+</style>

@@ -1,0 +1,650 @@
+/* Native image proportions and offsets measured from the desktop and mobile Figma frames. */
+@media (max-width: 720px) {
+    .brand-page .brand-hero[data-service='branding'].brand-hero {
+        container-type: inline-size;
+        min-height: 236.66667vw;
+    }
+    .brand-page .brand-hero[data-service='branding'].brand-hero .brand-hero__image {
+        position: absolute;
+        inset: auto;
+        left: -112.05128cqw;
+        bottom: -0.81071cqw;
+        width: 223.84614cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page .brand-hero[data-service='midia-social'].brand-hero {
+        container-type: inline-size;
+        min-height: 236.66667vw;
+    }
+    .brand-page .brand-hero[data-service='midia-social'].brand-hero .brand-hero__image {
+        position: absolute;
+        inset: auto;
+        left: -161.38461cqw;
+        bottom: -14.35896cqw;
+        width: 306.87178cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page .brand-hero[data-service='trafego-pago'].brand-hero {
+        container-type: inline-size;
+        min-height: 236.66667vw;
+    }
+    .brand-page .brand-hero[data-service='trafego-pago'].brand-hero .brand-hero__image {
+        position: absolute;
+        inset: auto;
+        left: -129.51978cqw;
+        bottom: -0.25641cqw;
+        width: 266.73186cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page .brand-hero[data-service='audiovisual'].brand-hero {
+        container-type: inline-size;
+        min-height: 236.66667vw;
+    }
+    .brand-page .brand-hero[data-service='audiovisual'].brand-hero .brand-hero__image {
+        position: absolute;
+        inset: auto;
+        left: -204.87179cqw;
+        bottom: -0.02156cqw;
+        width: 337.17949cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page .brand-hero[data-service='consultoria'].brand-hero {
+        container-type: inline-size;
+        min-height: 236.66667vw;
+    }
+    .brand-page .brand-hero[data-service='consultoria'].brand-hero .brand-hero__image {
+        position: absolute;
+        inset: auto;
+        left: -195.81465cqw;
+        bottom: -11.28205cqw;
+        width: 319.06519cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page .brand-hero[data-service='fotografia'].brand-hero {
+        container-type: inline-size;
+        min-height: 236.66667vw;
+    }
+    .brand-page .brand-hero[data-service='fotografia'].brand-hero .brand-hero__image {
+        position: absolute;
+        inset: auto;
+        left: -107.80828cqw;
+        bottom: -0.25641cqw;
+        width: 208.94988cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page .brand-hero[data-service='criacao-de-sites'].brand-hero {
+        container-type: inline-size;
+        min-height: 236.66667vw;
+    }
+    .brand-page .brand-hero[data-service='criacao-de-sites'].brand-hero .brand-hero__image {
+        position: absolute;
+        inset: auto;
+        left: -177.17949cqw;
+        bottom: -17.47602cqw;
+        width: 296.66667cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page .brand-hero--agency.brand-hero--agency {
+        container-type: inline-size;
+        min-height: 199.23077vw;
+    }
+    .brand-page .brand-hero--agency.brand-hero--agency .brand-hero__image {
+        position: absolute;
+        inset: auto;
+        left: -32.5641cqw;
+        bottom: -14.19171cqw;
+        width: 185.13365cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page .brand-hero--services.brand-hero--services {
+        container-type: inline-size;
+        min-height: 236.66667vw;
+    }
+    .brand-page .brand-hero--services.brand-hero--services .brand-hero__image {
+        position: absolute;
+        inset: auto;
+        left: -200.25641cqw;
+        bottom: -21.29305cqw;
+        width: 330.76923cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page .brand-hero--cases.brand-hero--cases {
+        container-type: inline-size;
+        min-height: 199.23077vw;
+    }
+    .brand-page .brand-hero--cases.brand-hero--cases .brand-hero__image {
+        position: absolute;
+        inset: auto;
+        left: -149.23077cqw;
+        bottom: -0.05067cqw;
+        width: 266.15385cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page .brand-hero--contact.brand-hero--contact {
+        container-type: inline-size;
+        min-height: 161.28205vw;
+    }
+    .brand-page .brand-hero--contact.brand-hero--contact .brand-hero__image {
+        position: absolute;
+        inset: auto;
+        left: -125.89744cqw;
+        bottom: -0.29144cqw;
+        width: 241.02566cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page .brand-hero--careers.brand-hero--careers {
+        container-type: inline-size;
+        min-height: 216.92308vw;
+    }
+    .brand-page .brand-hero--careers.brand-hero--careers .brand-hero__image {
+        position: absolute;
+        inset: auto;
+        left: -156.59492cqw;
+        bottom: -25.12821cqw;
+        width: 289.34367cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page .blog-hero.blog-hero {
+        container-type: inline-size;
+        min-height: 126.41026vw;
+    }
+    .brand-page .blog-hero.blog-hero .blog-hero__image {
+        position: absolute;
+        inset: auto;
+        left: -109.74359cqw;
+        bottom: -10.01418cqw;
+        width: 229.4872cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+}
+@media (min-width: 721px) {
+    .brand-page .service-band[data-service='branding'].service-band {
+        container-type: inline-size;
+        min-height: 37.03125vw;
+    }
+    .brand-page .service-band[data-service='branding'].service-band .service-band__media img {
+        position: absolute;
+        inset: auto;
+        left: -6.04167cqw;
+        bottom: -7.39583cqw;
+        width: 106.97917cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+    .brand-page .service-band[data-service='branding'].service-band .service-band__media {
+        inset: 0;
+        height: 100%;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page .service-band[data-service='branding'].service-band {
+        container-type: inline-size;
+        min-height: 169.23077vw;
+    }
+    .brand-page .service-band[data-service='branding'].service-band .service-band__media img {
+        position: absolute;
+        inset: auto;
+        left: -109.74309cqw;
+        bottom: -13.69829cqw;
+        width: 233.4783cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+    .brand-page .service-band[data-service='branding'].service-band .service-band__media {
+        inset: 0;
+        height: 100%;
+    }
+}
+@media (min-width: 721px) {
+    .brand-page .service-band[data-service='midia-social'].service-band {
+        container-type: inline-size;
+        min-height: 36.92708vw;
+    }
+    .brand-page .service-band[data-service='midia-social'].service-band .service-band__media img {
+        position: absolute;
+        inset: auto;
+        left: -11.97917cqw;
+        bottom: -6.45833cqw;
+        width: 113.48958cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+    .brand-page .service-band[data-service='midia-social'].service-band .service-band__media {
+        inset: 0;
+        height: 100%;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page .service-band[data-service='midia-social'].service-band {
+        container-type: inline-size;
+        min-height: 169.23077vw;
+    }
+    .brand-page .service-band[data-service='midia-social'].service-band .service-band__media img {
+        position: absolute;
+        inset: auto;
+        left: -114.61538cqw;
+        bottom: -13.87801cqw;
+        width: 236.66668cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+    .brand-page .service-band[data-service='midia-social'].service-band .service-band__media {
+        inset: 0;
+        height: 100%;
+    }
+}
+@media (min-width: 721px) {
+    .brand-page .service-band[data-service='trafego-pago'].service-band {
+        container-type: inline-size;
+        min-height: 36.97917vw;
+    }
+    .brand-page .service-band[data-service='trafego-pago'].service-band .service-band__media img {
+        position: absolute;
+        inset: auto;
+        left: 8.33333cqw;
+        bottom: -3.33333cqw;
+        width: 93.95833cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+    .brand-page .service-band[data-service='trafego-pago'].service-band .service-band__media {
+        inset: 0;
+        height: 100%;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page .service-band[data-service='trafego-pago'].service-band {
+        container-type: inline-size;
+        min-height: 169.23077vw;
+    }
+    .brand-page .service-band[data-service='trafego-pago'].service-band .service-band__media img {
+        position: absolute;
+        inset: auto;
+        left: -81.31868cqw;
+        bottom: -10.51282cqw;
+        width: 204.17584cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+    .brand-page .service-band[data-service='trafego-pago'].service-band .service-band__media {
+        inset: 0;
+        height: 100%;
+    }
+}
+@media (min-width: 721px) {
+    .brand-page .service-band[data-service='audiovisual'].service-band {
+        container-type: inline-size;
+        min-height: 36.97917vw;
+    }
+    .brand-page .service-band[data-service='audiovisual'].service-band .service-band__media img {
+        position: absolute;
+        inset: auto;
+        left: -5.41667cqw;
+        bottom: -2.29167cqw;
+        width: 106.35417cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+    .brand-page .service-band[data-service='audiovisual'].service-band .service-band__media {
+        inset: 0;
+        height: 100%;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page .service-band[data-service='audiovisual'].service-band {
+        container-type: inline-size;
+        min-height: 168.97436vw;
+    }
+    .brand-page .service-band[data-service='audiovisual'].service-band .service-band__media img {
+        position: absolute;
+        inset: auto;
+        left: -123.33335cqw;
+        bottom: -0.2345cqw;
+        width: 227.47501cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+    .brand-page .service-band[data-service='audiovisual'].service-band .service-band__media {
+        inset: 0;
+        height: 100%;
+    }
+}
+@media (min-width: 721px) {
+    .brand-page .service-band[data-service='consultoria'].service-band {
+        container-type: inline-size;
+        min-height: 37.13542vw;
+    }
+    .brand-page .service-band[data-service='consultoria'].service-band .service-band__media img {
+        position: absolute;
+        inset: auto;
+        left: -12.39583cqw;
+        bottom: -4.21875cqw;
+        width: 113.4375cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+    .brand-page .service-band[data-service='consultoria'].service-band .service-band__media {
+        inset: 0;
+        height: 100%;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page .service-band[data-service='consultoria'].service-band {
+        container-type: inline-size;
+        min-height: 169.23077vw;
+    }
+    .brand-page .service-band[data-service='consultoria'].service-band .service-band__media img {
+        position: absolute;
+        inset: auto;
+        left: -125.02623cqw;
+        bottom: -0.00001cqw;
+        width: 243.64222cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+    .brand-page .service-band[data-service='consultoria'].service-band .service-band__media {
+        inset: 0;
+        height: 100%;
+    }
+}
+@media (min-width: 721px) {
+    .brand-page .service-band[data-service='fotografia'].service-band {
+        container-type: inline-size;
+        min-height: 37.96875vw;
+    }
+    .brand-page .service-band[data-service='fotografia'].service-band .service-band__media img {
+        position: absolute;
+        inset: auto;
+        left: -27.65625cqw;
+        bottom: -14.94792cqw;
+        width: 143.33333cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+    .brand-page .service-band[data-service='fotografia'].service-band .service-band__media {
+        inset: 0;
+        height: 100%;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page .service-band[data-service='fotografia'].service-band {
+        container-type: inline-size;
+        min-height: 169.23077vw;
+    }
+    .brand-page .service-band[data-service='fotografia'].service-band .service-band__media img {
+        position: absolute;
+        inset: auto;
+        left: -92.33447cqw;
+        bottom: 0.25641cqw;
+        width: 212.87407cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+    .brand-page .service-band[data-service='fotografia'].service-band .service-band__media {
+        inset: 0;
+        height: 100%;
+    }
+}
+@media (min-width: 721px) {
+    .brand-page .service-band[data-service='criacao-de-sites'].service-band {
+        container-type: inline-size;
+        min-height: 33.07292vw;
+    }
+    .brand-page
+        .service-band[data-service='criacao-de-sites'].service-band
+        .service-band__media
+        img {
+        position: absolute;
+        inset: auto;
+        left: -5.05208cqw;
+        bottom: -3.95833cqw;
+        width: 105.9375cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+    .brand-page .service-band[data-service='criacao-de-sites'].service-band .service-band__media {
+        inset: 0;
+        height: 100%;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page .service-band[data-service='criacao-de-sites'].service-band {
+        container-type: inline-size;
+        min-height: 169.23077vw;
+    }
+    .brand-page
+        .service-band[data-service='criacao-de-sites'].service-band
+        .service-band__media
+        img {
+        position: absolute;
+        inset: auto;
+        left: -115.89744cqw;
+        bottom: 0.06925cqw;
+        width: 239.63088cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+    .brand-page .service-band[data-service='criacao-de-sites'].service-band .service-band__media {
+        inset: 0;
+        height: 100%;
+    }
+}
+@media (min-width: 721px) {
+    .brand-page :has(> .services-callout) {
+        container-type: inline-size;
+    }
+    .brand-page .services-callout.services-callout > img {
+        position: absolute;
+        inset: auto;
+        left: -11.98891cqw;
+        bottom: 5.33611cqw;
+        width: 127.30423cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page :has(> .services-callout) {
+        container-type: inline-size;
+    }
+    .brand-page .services-callout.services-callout > img {
+        position: absolute;
+        inset: auto;
+        left: -125.0434cqw;
+        bottom: -4.52182cqw;
+        width: 265.30772cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+}
+@media (min-width: 721px) {
+    .brand-page :has(> .case-callout) {
+        container-type: inline-size;
+    }
+    .brand-page .case-callout.case-callout > img {
+        position: absolute;
+        inset: auto;
+        left: -23.33333cqw;
+        bottom: -9.86111cqw;
+        width: 136.73611cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page :has(> .case-callout) {
+        container-type: inline-size;
+    }
+    .brand-page .case-callout.case-callout > img {
+        position: absolute;
+        inset: auto;
+        left: -117.59777cqw;
+        bottom: -2.29546cqw;
+        width: 218.99443cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+}
+@media (min-width: 721px) {
+    .brand-page :has(> .blog-callout) {
+        container-type: inline-size;
+    }
+    .brand-page .blog-callout.blog-callout > img {
+        position: absolute;
+        inset: auto;
+        left: 15.13889cqw;
+        bottom: -7.5cqw;
+        width: 85.90278cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page :has(> .blog-callout) {
+        container-type: inline-size;
+    }
+    .brand-page .blog-callout.blog-callout > img {
+        position: absolute;
+        inset: auto;
+        left: -67.93928cqw;
+        bottom: -6.98323cqw;
+        width: 174.70539cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+}
+@media (min-width: 721px) {
+    .brand-page .agency-idea.agency-idea {
+        container-type: inline-size;
+    }
+    .brand-page .agency-idea.agency-idea > img {
+        position: absolute;
+        inset: auto;
+        left: 1.51042cqw;
+        bottom: -4.94792cqw;
+        width: 108.64583cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+}
+@media (max-width: 720px) {
+    .brand-page .agency-idea.agency-idea {
+        container-type: inline-size;
+    }
+    .brand-page .agency-idea.agency-idea > img {
+        position: absolute;
+        inset: auto;
+        left: -85.79077cqw;
+        bottom: 0.26918cqw;
+        width: 244.16748cqw;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+        transform: none;
+    }
+}

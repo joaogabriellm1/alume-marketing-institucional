@@ -1,0 +1,593 @@
+---
+import SectionLabel from '@/components/sections/SectionLabel.astro';
+import listingTexture from '@/assets/images/alume/agency-pillars-background.webp';
+import '@/styles/service-artworks.css';
+import { Image } from 'astro:assets';
+import BrandPageShell from '@/components/layout/BrandPageShell.astro';
+import BrandHero from '@/components/sections/BrandHero.astro';
+import AccentText from '@/components/sections/AccentText.astro';
+import Container from '@/components/layout/Container.astro';
+import { Icon } from 'astro-icon/components';
+import type { ServicePage } from '@/data/services';
+import brandingIntro from '@/assets/images/alume/service-branding-intro.webp';
+import brandingAudience from '@/assets/images/alume/service-branding-audience.webp';
+import brandingMethod from '@/assets/images/alume/service-branding-method.webp';
+import brandingCta from '@/assets/images/alume/service-branding-cta.webp';
+import socialIntro from '@/assets/images/alume/service-midia-social-intro.webp';
+import socialAudience from '@/assets/images/alume/service-midia-social-audience.webp';
+import socialMethod from '@/assets/images/alume/service-midia-social-method.webp';
+import socialCta from '@/assets/images/alume/service-midia-social-cta.webp';
+import trafficIntro from '@/assets/images/alume/service-trafego-pago-intro.webp';
+import trafficAudience from '@/assets/images/alume/service-trafego-pago-audience.webp';
+import trafficMethod from '@/assets/images/alume/service-trafego-pago-method.webp';
+import trafficCta from '@/assets/images/alume/service-trafego-pago-cta.webp';
+import audiovisualIntro from '@/assets/images/alume/service-audiovisual-intro.webp';
+import audiovisualAudience from '@/assets/images/alume/service-audiovisual-audience.webp';
+import audiovisualMethod from '@/assets/images/alume/service-audiovisual-method.webp';
+import audiovisualCta from '@/assets/images/alume/service-audiovisual-cta.webp';
+import consultingIntro from '@/assets/images/alume/service-consultoria-intro.webp';
+import consultingAudience from '@/assets/images/alume/service-consultoria-audience.webp';
+import consultingMethod from '@/assets/images/alume/service-consultoria-method.webp';
+import consultingCta from '@/assets/images/alume/service-consultoria-cta.webp';
+import photographyIntro from '@/assets/images/alume/service-fotografia-intro.webp';
+import photographyAudience from '@/assets/images/alume/service-fotografia-audience.webp';
+import photographyMethod from '@/assets/images/alume/service-fotografia-method.webp';
+import photographyCta from '@/assets/images/alume/service-fotografia-cta.webp';
+import websitesIntro from '@/assets/images/alume/service-criacao-de-sites-intro.webp';
+import websitesAudience from '@/assets/images/alume/service-criacao-de-sites-audience.webp';
+import websitesMethod from '@/assets/images/alume/service-criacao-de-sites-method.webp';
+import websitesCta from '@/assets/images/alume/service-criacao-de-sites-cta.webp';
+const { service } = Astro.props as { service: ServicePage };
+const pageImages = {
+    branding: {
+        intro: brandingIntro,
+        audience: brandingAudience,
+        approach: brandingMethod,
+        closing: brandingCta,
+    },
+    'midia-social': {
+        intro: socialIntro,
+        audience: socialAudience,
+        approach: socialMethod,
+        closing: socialCta,
+    },
+    'trafego-pago': {
+        intro: trafficIntro,
+        audience: trafficAudience,
+        approach: trafficMethod,
+        closing: trafficCta,
+    },
+    audiovisual: {
+        intro: audiovisualIntro,
+        audience: audiovisualAudience,
+        approach: audiovisualMethod,
+        closing: audiovisualCta,
+    },
+    consultoria: {
+        intro: consultingIntro,
+        audience: consultingAudience,
+        approach: consultingMethod,
+        closing: consultingCta,
+    },
+    fotografia: {
+        intro: photographyIntro,
+        audience: photographyAudience,
+        approach: photographyMethod,
+        closing: photographyCta,
+    },
+    'criacao-de-sites': {
+        intro: websitesIntro,
+        audience: websitesAudience,
+        approach: websitesMethod,
+        closing: websitesCta,
+    },
+};
+const heroAccents: Record<string, string | string[]> = {
+    branding: 'antes de ser escolhida',
+    'midia-social': ['direção', 'frequência'],
+    'trafego-pago': 'pronto para encontrar você',
+    audiovisual: 'imagem, som e movimento',
+    consultoria: 'entenda melhor o caminho',
+    fotografia: 'precisam se apresentar melhor',
+    'criacao-de-sites': 'marca com clareza e presença',
+};
+const accent = heroAccents[service.slug];
+const images = pageImages[service.slug as keyof typeof pageImages];
+const heroLines: Record<string, string[]> = {
+    branding: ['Sua marca precisa', 'ser percebida antes', 'de ser escolhida.'],
+    'midia-social': ['Redes sociais com', 'direção, não apenas', 'frequência.'],
+    'trafego-pago': ['Sua marca está no caminho', 'de quem está pronto para', 'encontrar você?'],
+    audiovisual: ['Ideias ganham força', 'quando viram imagem,', 'som e movimento.'],
+    consultoria: ['Antes de comunicar', 'mais, entenda', 'melhor o caminho.'],
+    fotografia: ['Imagens profissionais', 'para marcas que', 'precisam se apresentar', 'melhor.'],
+    'criacao-de-sites': ['Seu site precisa', 'apresentar sua marca', 'com clareza e presença.'],
+};
+const mobileHeroLines: Record<string, string[]> = {
+    branding: ['Sua marca', 'precisa ser', 'percebida antes', 'de ser escolhida.'],
+    'midia-social': ['Redes sociais', 'com direção,', 'não apenas', 'frequência.'],
+    'trafego-pago': ['Sua marca está no', 'caminho de quem', 'está pronto para', 'encontrar você?'],
+    audiovisual: ['Ideias ganham', 'força quando', 'viram imagem,', 'som e movimento.'],
+    consultoria: ['Antes de', 'comunicar mais,', 'entenda melhor o', 'caminho.'],
+    fotografia: [
+        'Imagens',
+        'profissionais',
+        'para marcas que',
+        'precisam se',
+        'apresentar',
+        'melhor.',
+    ],
+    'criacao-de-sites': [
+        'Seu site precisa',
+        'apresentar sua',
+        'marca com',
+        'clareza e',
+        'presença.',
+    ],
+};
+---
+
+<BrandPageShell
+    title={`${service.shortTitle} | ALUME Marketing`}
+    description={service.heroDescription}
+>
+    <BrandHero
+        image={service.heroImage}
+        serviceSlug={service.slug}
+        title={service.heroTitle}
+        titleLines={heroLines[service.slug]}
+        mobileTitleLines={mobileHeroLines[service.slug]}
+        titleAccent={accent}
+        description={service.heroDescription}
+        action={service.cta}
+    />
+    <section id="conteudo" class="service-intro" data-service={service.slug}>
+        <Container class="service-container service-intro__grid">
+            <div>
+                <SectionLabel number="01" title="Informações" class="brand-kicker" />
+                <h2 class="brand-title">
+                    <AccentText text={service.introTitle} accent={service.introAccent} />
+                </h2>
+                {service.introDescription.split('\n\n').map((paragraph) => (
+                    <p>{paragraph}</p>
+                ))}
+            </div>
+            <div class="service-visual" aria-hidden="true">
+                <Image
+                    quality={90}
+                    widths={[480, 768, 1280, 1920, 2560, 3200, 3840]}
+                    sizes="(max-width: 720px) 260vw, 110vw"
+                    src={images.intro}
+                    alt=""
+                    class="section-artwork"
+                />
+            </div>
+        </Container>
+    </section>
+    <section class="service-listing" data-service={service.slug}>
+        <Image
+            src={listingTexture}
+            alt=""
+            quality={90}
+            widths={[768, 1280, 1920, 2560, 3200]}
+            sizes="(max-width: 720px) 420vw, 270vw"
+            class="service-listing__texture"
+        />
+        <Container class="service-container">
+            <SectionLabel
+                number="02"
+                title="O que pode envolver"
+                class="brand-kicker"
+                theme="dark"
+                align="center"
+            />
+            <h2 class="brand-title">
+                O que pode <em>envolver</em>
+            </h2>
+            <div class="service-offerings">
+                {service.offerings.map((item) => (
+                    <article>
+                        <>
+                            <h3>{item.title}</h3>
+                            <p>{item.description}</p>
+                        </>
+                    </article>
+                ))}
+            </div>
+        </Container>
+    </section>
+    <section class="service-audience" data-service={service.slug}>
+        <Container class="service-container service-audience__grid">
+            <div>
+                <SectionLabel number="03" title="Para quem é" class="brand-kicker" />
+                <h2 class="brand-title">
+                    Para quem é esse <em>serviço</em>?
+                </h2>
+                {service.suitedDescription.split('\n\n').map((paragraph) => (
+                    <p>{paragraph}</p>
+                ))}
+            </div>
+            <div class="service-visual" aria-hidden="true">
+                <Image
+                    quality={90}
+                    widths={[480, 768, 1280, 1920, 2560, 3200, 3840]}
+                    sizes="(max-width: 720px) 270vw, 100vw"
+                    src={images.audience}
+                    alt=""
+                    class="section-artwork"
+                />
+            </div>
+        </Container>
+    </section>
+    <section class="service-method" data-service={service.slug}>
+        <Container class="service-container service-method__grid">
+            <div>
+                <SectionLabel
+                    number="04"
+                    title="Como a ALUME trabalha"
+                    class="brand-kicker"
+                    theme="dark"
+                />
+                <h2 class="brand-title">
+                    <AccentText text={service.approachTitle} accent={service.approachAccent} />
+                </h2>
+                {service.approachDescription.split('\n\n').map((paragraph) => (
+                    <p>{paragraph}</p>
+                ))}
+            </div>
+            <div class="service-visual" aria-hidden="true">
+                <Image
+                    quality={90}
+                    widths={[480, 768, 1280, 1920, 2560, 3200, 3840]}
+                    sizes="(max-width: 720px) 420vw, 160vw"
+                    src={images.approach}
+                    alt=""
+                    class="section-artwork"
+                />
+            </div>
+        </Container>
+    </section>
+    <Container class="service-container">
+        <section
+            class:list={['service-cta', service.slug !== 'branding' && 'service-cta--dark']}
+            data-service={service.slug}
+        >
+            <Image
+                quality={90}
+                widths={[480, 768, 1280, 1920, 2560, 3200, 3840]}
+                sizes={
+                    service.slug === 'branding'
+                        ? '(max-width: 720px) 670vw, 240vw'
+                        : '(max-width: 720px) 225vw, 90vw'
+                }
+                src={images.closing}
+                alt=""
+                class="section-artwork"
+            />
+            <div>
+                <h2>
+                    <AccentText text={service.closingTitle} accent={service.closingAccent} />
+                </h2>
+                <p>{service.closingDescription}</p>
+                <a class="brand-button" href="https://wa.me/5534996829020">
+                    Falar pelo WhatsApp <Icon name="brand-whatsapp" aria-hidden="true" />
+                </a>
+            </div>
+        </section>
+    </Container>
+</BrandPageShell>
+<style>
+    .service-container {
+        width: var(--brand-content-width, 75%);
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+    .service-container:has(> .service-cta) {
+        container-type: inline-size;
+    }
+    .service-visual {
+        display: contents;
+    }
+    .service-intro,
+    .service-audience,
+    .service-method {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        container-type: inline-size;
+        min-height: var(--artwork-section-min);
+        padding: 100px 0;
+        overflow: hidden;
+        background: #f7f6f5;
+        --service-surface: #f7f6f5;
+        color: var(--color-brand-ink);
+    }
+    .service-audience {
+        min-height: var(--artwork-section-min);
+    }
+    .service-method {
+        min-height: var(--artwork-section-min);
+        background: #100e0c;
+        --service-surface: #100e0c;
+        color: white;
+    }
+    .service-intro__grid > div,
+    .service-audience__grid > div,
+    .service-method__grid > div {
+        max-width: 500px;
+    }
+    .service-intro .brand-title,
+    .service-audience .brand-title,
+    .service-method .brand-title {
+        margin-bottom: 35px;
+    }
+    .service-intro p:not(.brand-kicker),
+    .service-audience p:not(.brand-kicker),
+    .service-method p:not(.brand-kicker) {
+        line-height: 1.4;
+    }
+    .service-intro p + p,
+    .service-audience p + p,
+    .service-method p + p {
+        margin-top: 1em;
+    }
+    .service-intro img,
+    .service-audience img,
+    .service-method img {
+        position: absolute;
+        z-index: -1;
+        inset: auto;
+        left: calc(var(--artwork-x) * 1cqw);
+        bottom: calc(var(--artwork-bottom) * 1cqw);
+        width: calc(var(--artwork-width) * 1cqw);
+        height: auto;
+        max-width: none;
+    }
+    .service-listing {
+        position: relative;
+        isolation: isolate;
+        container-type: inline-size;
+        overflow: hidden;
+        padding: clamp(85px, 7.8125vw, 150px) 0;
+        background: #100e0c;
+        color: white;
+    }
+    .service-listing__texture {
+        position: absolute;
+        z-index: -1;
+        left: calc(var(--artwork-x) * 1cqw);
+        bottom: calc(var(--artwork-bottom) * 1cqw);
+        width: calc(var(--artwork-width) * 1cqw);
+        height: auto;
+        max-width: none;
+        opacity: 0.35;
+        pointer-events: none;
+    }
+    .service-listing > .service-container > .brand-kicker {
+        justify-content: center;
+        margin-bottom: 40px;
+    }
+    .service-listing > .service-container > .brand-title {
+        text-align: center;
+        margin: 0 auto 40px;
+    }
+    .service-offerings {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px;
+    }
+    .service-offerings article {
+        min-height: 245px;
+        padding: 50px 65px;
+        border: 1px solid #a64e30;
+        border-radius: 30px;
+        background: #100e0c url('../../assets/images/alume/service-offering-surface.webp') center /
+            100% 100% no-repeat;
+    }
+    .service-offerings h3 {
+        margin: 0 0 20px;
+        color: var(--color-brand-accent);
+        font-size: clamp(18px, 1.25vw, 24px);
+        font-family: var(--font-sans);
+        font-weight: 800;
+    }
+    .service-offerings p {
+        margin: 0;
+        line-height: 1.4;
+    }
+    .service-cta {
+        color: var(--color-brand-ink);
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        aspect-ratio: var(--artwork-frame-ratio);
+        margin: clamp(75px, 7.8125vw, 150px) auto;
+        padding: 55px;
+        overflow: hidden;
+        border-radius: 50px;
+        background: #f7f6f5;
+    }
+    .service-cta > img {
+        position: absolute;
+        z-index: -2;
+        inset: auto;
+        left: calc(var(--artwork-x) * 1cqw);
+        bottom: calc(var(--artwork-bottom) * 1cqw);
+        width: calc(var(--artwork-width) * 1cqw);
+        height: auto;
+        max-width: none;
+    }
+    .service-cta::after {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        content: '';
+        background: linear-gradient(90deg, transparent 25%, #f7f6f5 60%);
+    }
+    .service-cta > div {
+        grid-column: 2;
+    }
+    .service-cta h2 {
+        margin: 0 0 30px;
+        font:
+            700 clamp(60px, 5.41667vw, 104px)/1 var(--font-display),
+            sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.025em;
+    }
+    .service-cta h2 :global(em) {
+        color: var(--color-brand-accent);
+        font-style: normal;
+    }
+    .service-cta p {
+        margin-bottom: 30px;
+    }
+    .service-cta--dark {
+        background: #100e0c;
+        color: white;
+    }
+    .service-cta.service-cta--dark p {
+        font-size: clamp(18px, 1.25vw, 24px);
+    }
+    .service-cta--dark::after {
+        background: linear-gradient(90deg, transparent 25%, #100e0c 60%);
+    }
+    @media (min-width: 1101px) and (max-width: 1280px) {
+        .service-cta {
+            aspect-ratio: auto;
+            min-height: 420px;
+            padding: 32px;
+        }
+        .service-cta h2 {
+            font-size: 60px;
+        }
+    }
+    @media (min-width: 721px) and (max-width: 1100px) {
+        .service-intro,
+        .service-audience,
+        .service-method {
+            padding-block: 75px;
+        }
+        .service-intro__grid > div,
+        .service-audience__grid > div,
+        .service-method__grid > div {
+            max-width: 55%;
+        }
+        .service-offerings article {
+            min-height: 0;
+            padding: 28px;
+            border-radius: 24px;
+        }
+        .service-offerings {
+            gap: 24px;
+        }
+        .service-intro .brand-title,
+        .service-audience .brand-title,
+        .service-method .brand-title {
+            font-size: clamp(44px, 5.5vw, 60px);
+        }
+        .service-cta {
+            aspect-ratio: auto;
+            min-height: 420px;
+            padding: 32px;
+        }
+        .service-cta h2 {
+            font-size: clamp(48px, 5.4vw, 60px);
+        }
+    }
+    @media (min-width: 721px) {
+        .service-intro img,
+        .service-audience img,
+        .service-method img {
+            -webkit-mask-image: linear-gradient(90deg, transparent 15%, #000 55%);
+            mask-image: linear-gradient(90deg, transparent 15%, #000 55%);
+        }
+    }
+    @media (max-width: 720px) {
+        .service-container {
+            width: 92%;
+        }
+        .service-intro,
+        .service-audience,
+        .service-method {
+            display: block;
+            min-height: var(--artwork-section-min);
+            padding: 75px 0 clamp(330px, 92.30769vw, 480px);
+        }
+        .service-intro__grid > div:not(.service-visual),
+        .service-audience__grid > div:not(.service-visual),
+        .service-method__grid > div:not(.service-visual) {
+            position: relative;
+            z-index: 1;
+        }
+        .service-intro__grid > div:not(.service-visual)::before,
+        .service-audience__grid > div:not(.service-visual)::before,
+        .service-method__grid > div:not(.service-visual)::before {
+            position: absolute;
+            z-index: -1;
+            inset: 0 -4.34783% -40px;
+            background: linear-gradient(var(--service-surface) calc(100% - 40px), transparent);
+            pointer-events: none;
+            content: '';
+        }
+        .service-intro .brand-title,
+        .service-audience .brand-title,
+        .service-method .brand-title {
+            margin-bottom: 30px;
+            font-size: 54px;
+        }
+        .service-intro p:not(.brand-kicker),
+        .service-audience p:not(.brand-kicker),
+        .service-method p:not(.brand-kicker) {
+            font-size: 16px;
+        }
+        .service-listing {
+            padding: 75px 0;
+        }
+        .service-offerings {
+            grid-template-columns: 1fr;
+            gap: 30px;
+            width: 100%;
+            margin-inline: auto;
+        }
+        .service-offerings article {
+            min-height: 0;
+            padding: 25px;
+            border-radius: 18px;
+        }
+        .service-offerings h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        .service-offerings p {
+            font-size: 16px;
+        }
+        .service-listing > .service-container > .brand-title {
+            font-size: 48px;
+        }
+        .service-cta {
+            grid-template-columns: 1fr;
+            margin: 75px auto;
+            align-items: start;
+            padding: 35px 25px 300px;
+            border-radius: 26px;
+        }
+        .service-cta > div {
+            grid-column: 1;
+        }
+        .service-cta::after {
+            background: linear-gradient(180deg, #f7f6f5 30%, transparent 65%);
+        }
+        .service-cta--dark::after {
+            background: linear-gradient(180deg, #100e0c 30%, transparent 65%);
+        }
+        .service-cta h2 {
+            font-size: 54px;
+        }
+        .service-cta p {
+            font-size: 16px;
+        }
+    }
+</style>

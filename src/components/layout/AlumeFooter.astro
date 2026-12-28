@@ -1,0 +1,475 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import { socialLinks } from '@/config/social';
+import Container from '@/components/layout/Container.astro';
+import logo from '@/assets/images/alume/alume-logo-light.png';
+import background from '@/assets/images/alume/alume-footer-background.png';
+
+interface Props {
+    variant?: 'default' | 'home';
+    homepage?: boolean;
+}
+const { variant = 'default', homepage = false } = Astro.props;
+---
+
+<footer
+    class:list={[
+        'site-footer',
+        variant === 'home' && 'site-footer--home',
+        homepage && 'site-footer--homepage',
+    ]}
+>
+    <Image
+        quality={90}
+        widths={[480, 768, 1280, 1920, 2560, 3200, 3840]}
+        sizes="(max-width: 600px) max(100vw, 2200px), 100vw"
+        src={background}
+        alt=""
+        class="site-footer__background section-artwork"
+    />
+    <Container class="site-footer__inner mx-auto w-17/20 max-w-7xl">
+        <div class="site-footer__main">
+            <div class="site-footer__about">
+                <a href="/" aria-label="ALUME Marketing, página inicial">
+                    <Image
+                        quality={90}
+                        src={logo}
+                        alt="ALUME Marketing"
+                        format="png"
+                        widths={[210, 350, 420, 700, 1050]}
+                        sizes="(max-width: 600px) 209px, (max-width: 1100px) 240px, 21vw"
+                        width={350}
+                        height={124}
+                    />
+                </a>
+                <h2>
+                    Fora do comum.
+                    <br />
+                    <em>Dentro da estratégia.</em>
+                </h2>
+                <p>
+                    Marketing, criatividade e comunicação para marcas que querem sair do óbvio e
+                    construir mais presença no mercado.
+                </p>
+            </div>
+            <div class="site-footer__column">
+                <h3>Institucional</h3>
+                <a href="/">Home</a>
+                <a href="/a-agencia/">A Agência</a>
+                <a href="/servicos/">Serviços</a>
+                <a href="/cases/">Cases</a>
+                <a href="/contato/">Contato</a>
+            </div>
+            <div class="site-footer__column">
+                <h3>Educação</h3>
+                <a href="/trabalhe-conosco/">Trabalhe Conosco</a>
+            </div>
+            <div class="site-footer__column site-footer__contact">
+                <h3>Contato</h3>
+                <a href="tel:+5534996829020">
+                    <Icon name="brand-whatsapp" aria-hidden="true" />
+                    (34) 99682-9020
+                </a>
+                <a href="mailto:marcos@alumemarketing.com.br">
+                    <Icon name="lucide:mail-check" aria-hidden="true" />
+                    marcos@alumemarketing.com.br
+                </a>
+                <span>
+                    <Icon name="lucide:map-pin-plus-inside" aria-hidden="true" />
+                    Rua Bocaiúva, 434, sala 5<br />
+                    Uberlândia - MG
+                </span>
+                <h3 class="site-footer__social-title">Redes sociais</h3>
+                <p
+                    class="site-footer__social-icons"
+                    role="group"
+                    aria-label="LinkedIn, Facebook e Instagram"
+                >
+                    {socialLinks.map(({ name, icon, href }) => (
+                        <a
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${name} da ALUME (abre em nova aba)`}
+                        >
+                            <Icon name={icon} aria-hidden="true" />
+                        </a>
+                    ))}
+                </p>
+            </div>
+        </div>
+        <div class="site-footer__bottom">
+            <span>© ALUME Marketing. Todos os direitos reservados.</span>
+            <span class="site-footer__signature">
+                <i></i>Estratégia <b>·</b> Resultados
+            </span>
+        </div>
+    </Container>
+</footer>
+
+<style>
+    .site-footer {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: #14100f;
+        color: #fff;
+    }
+    .site-footer__background {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.28;
+    }
+    .site-footer:after {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        content: '';
+        background: linear-gradient(90deg, #15100ff0, #15100fa8);
+    }
+    .site-footer__inner {
+        width: 75%;
+        max-width: 1440px;
+        padding-top: 74px;
+        padding-bottom: 26px;
+    }
+    .site-footer__main {
+        display: grid;
+        grid-template-columns: 1.5fr 0.65fr 0.65fr 1.2fr;
+        gap: 6%;
+        padding-bottom: 55px;
+    }
+    .site-footer__about img {
+        width: 350px;
+        height: auto;
+    }
+    .site-footer__about h2 {
+        margin: 22px 0 14px;
+        font:
+            400 clamp(30px, 2.3vw, 44px)/1 var(--font-display),
+            sans-serif;
+        text-transform: uppercase;
+    }
+    .site-footer__about h2 em {
+        color: var(--color-brand-accent);
+        font-style: normal;
+    }
+    .site-footer__about p {
+        max-width: 390px;
+        color: white;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+    .site-footer__column {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding-top: 10px;
+    }
+    .site-footer__column h3 {
+        margin: 0 0 5px;
+        color: var(--color-brand-accent);
+        font-size: 17px;
+    }
+    .site-footer__column a,
+    .site-footer__column span {
+        color: white;
+        text-decoration: none;
+        font-size: 15px;
+        line-height: 1.5;
+    }
+    .site-footer__column a:hover {
+        color: #f17b5a;
+    }
+    .site-footer__contact > a,
+    .site-footer__contact > span {
+        display: grid;
+        grid-template-columns: 18px 1fr;
+        gap: 10px;
+        align-items: start;
+    }
+    .site-footer__contact > span {
+        grid-template-columns: 18px 1fr;
+    }
+    .site-footer__contact svg {
+        width: 17px;
+        height: 17px;
+        flex: none;
+    }
+    .site-footer__social-title {
+        margin-top: 7px !important;
+    }
+    .site-footer__social-icons {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0;
+        color: #fff;
+    }
+    .site-footer__social-icons svg {
+        width: 23px;
+        height: 23px;
+    }
+    .site-footer__bottom {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding-top: 19px;
+        border-top: 1px solid #ffffff4d;
+        color: white;
+        font-size: 14px;
+    }
+    .site-footer__signature {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        font-size: 11px;
+    }
+    .site-footer__signature i {
+        width: 55px;
+        height: 1px;
+        background: #e35b37;
+    }
+    .site-footer__signature b {
+        color: #e35b37;
+    }
+    .site-footer a:focus-visible {
+        outline: 3px solid #e35b37;
+        outline-offset: 4px;
+    }
+    @media (max-width: 800px) {
+        .site-footer__inner {
+            width: 88%;
+        }
+        .site-footer__main {
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 38px 12%;
+        }
+        .site-footer__about {
+            grid-column: 1/-1;
+        }
+        .site-footer__about p {
+            max-width: 450px;
+        }
+    }
+    @media (max-width: 520px) {
+        .site-footer__inner {
+            padding-top: 55px;
+        }
+        .site-footer__main {
+            grid-template-columns: 1fr;
+            gap: 35px;
+            padding-bottom: 40px;
+        }
+        .site-footer__about,
+        .site-footer__column {
+            grid-column: 1/-1;
+        }
+        .site-footer__about img {
+            width: 160px;
+        }
+        .site-footer__about h2 {
+            font-size: 25px;
+        }
+        .site-footer__column {
+            gap: 13px;
+        }
+        .site-footer__column h3 {
+            font-size: 14px;
+        }
+        .site-footer__column a,
+        .site-footer__column span {
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+        .site-footer__bottom {
+            display: grid;
+            gap: 10px;
+            font-size: 10px;
+        }
+        .site-footer__signature {
+            order: -1;
+            font-size: 9px;
+        }
+    }
+    .site-footer--home .site-footer__inner {
+        padding-top: clamp(37px, 3vw, 58px);
+        padding-bottom: clamp(20px, 1.97917vw, 38px);
+    }
+    .site-footer--home .site-footer__main {
+        min-height: min(23.75vw, 456px);
+        grid-template-columns: minmax(0, 415fr) minmax(0, 128fr) minmax(0, 206fr) minmax(0, 378fr);
+        gap: 6.94%;
+        padding-bottom: clamp(24px, 2.08333vw, 40px);
+    }
+    .site-footer--home .site-footer__about img {
+        width: clamp(209px, 20.26042vw, 389px);
+    }
+    .site-footer--home .site-footer__about h2 {
+        margin: clamp(18px, 1.5625vw, 30px) 0;
+        font-size: clamp(42px, 3.75vw, 72px);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 0.03em;
+    }
+    .site-footer--home .site-footer__about p {
+        max-width: 428px;
+        font-size: clamp(15px, 1.09375vw, 21px);
+        line-height: 1.4;
+    }
+    .site-footer--home .site-footer__column {
+        gap: clamp(18px, 1.5625vw, 30px);
+        padding-top: 0;
+    }
+    .site-footer--home .site-footer__column h3 {
+        margin: 0;
+        font-size: clamp(14px, 0.9375vw, 18px);
+    }
+    .site-footer--home .site-footer__column a,
+    .site-footer--home .site-footer__column span {
+        font-size: clamp(14px, 1.09375vw, 21px);
+        line-height: 1.2;
+    }
+    .site-footer--home .site-footer__bottom {
+        padding-top: 16px;
+        font-size: clamp(14px, 1.09375vw, 21px);
+    }
+    .site-footer--home .site-footer__signature {
+        font-size: 14px;
+    }
+
+    @media (max-width: 1100px) and (min-width: 601px) {
+        .site-footer--home .site-footer__main {
+            min-height: 0;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 30px 8%;
+        }
+        .site-footer--home .site-footer__about {
+            grid-column: auto;
+        }
+        .site-footer--home .site-footer__about img {
+            width: 240px;
+        }
+    }
+    @media (max-width: 600px) {
+        .site-footer--home .site-footer__inner {
+            width: 92%;
+            padding: 50px 0 20px;
+        }
+        .site-footer--home .site-footer__main {
+            min-height: 0;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            padding-bottom: 30px;
+        }
+        .site-footer--home .site-footer__about img {
+            width: 209px;
+        }
+        .site-footer--home .site-footer__about h2 {
+            margin: 15px 0;
+            font-size: 36px;
+            line-height: 1;
+        }
+        .site-footer--home .site-footer__about p {
+            max-width: 296px;
+            font-size: 14px;
+            line-height: 1.2;
+        }
+        .site-footer--home .site-footer__column {
+            gap: 10px;
+        }
+        .site-footer--home .site-footer__column h3 {
+            font-size: 12px;
+        }
+        .site-footer--home .site-footer__column a,
+        .site-footer--home .site-footer__column span {
+            font-size: 12px;
+        }
+        .site-footer--home .site-footer__social-icons svg {
+            width: 20px;
+            height: 20px;
+        }
+        .site-footer--home .site-footer__bottom {
+            display: grid;
+            gap: 15px;
+            font-size: 11px;
+        }
+        .site-footer--home .site-footer__signature {
+            justify-content: center;
+            font-size: 10px;
+        }
+    }
+    @media (min-width: 721px) and (max-width: 1100px) {
+        .site-footer.site-footer--home .site-footer__inner {
+            width: 90%;
+            padding-block: 60px 24px;
+        }
+        .site-footer.site-footer--home .site-footer__main {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 36px 28px;
+            min-height: 0;
+            padding-bottom: 40px;
+        }
+        .site-footer.site-footer--home .site-footer__about {
+            grid-column: 1 / -1;
+        }
+        .site-footer.site-footer--home .site-footer__about img {
+            width: 240px;
+        }
+        .site-footer.site-footer--home .site-footer__about h2 {
+            font-size: 52px;
+        }
+        .site-footer.site-footer--home .site-footer__about p {
+            max-width: 500px;
+        }
+        .site-footer.site-footer--home .site-footer__bottom {
+            flex-wrap: wrap;
+        }
+    }
+</style>
+<style>
+    @media (max-width: 600px) {
+        .site-footer.site-footer--home .site-footer__about h2 {
+            font-size: 32.5px;
+            font-weight: 400;
+            line-height: 1;
+        }
+        .site-footer.site-footer--home .site-footer__column {
+            gap: 9px;
+        }
+        .site-footer.site-footer--home .site-footer__column h3 {
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1;
+        }
+        .site-footer.site-footer--home .site-footer__column a,
+        .site-footer.site-footer--home .site-footer__column span {
+            font-size: 14px;
+            line-height: 1.1;
+        }
+        .site-footer.site-footer--home .site-footer__contact {
+            gap: 12px;
+        }
+        .site-footer.site-footer--home .site-footer__bottom {
+            font-size: 14px;
+            line-height: 1;
+            text-align: center;
+            gap: 14px;
+        }
+        .site-footer.site-footer--home .site-footer__signature {
+            font-size: 10px;
+            line-height: 1;
+        }
+        .site-footer.site-footer--home .site-footer__signature i {
+            width: 30px;
+        }
+    }
+</style>

@@ -1,0 +1,30 @@
+{
+    "name": "astro-sveltia-cms-template",
+    "type": "module",
+    "version": "0.0.1",
+    "scripts": {
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "dev": "astro dev",
+        "build": "astro build",
+        "check": "astro check",
+        "preview": "astro preview"
+    },
+    "dependencies": {
+        "@astrojs/rss": "^4.0.18",
+        "@astrojs/sitemap": "^3.7.3",
+        "@tailwindcss/vite": "^4.2.1",
+        "astro": "5.14.3",
+        "slugify": "^1.6.6"
+    },
+    "devDependencies": {
+        "@astrojs/check": "^0.9.9",
+        "@iconify-json/lucide": "^1.2.147",
+        "@lhci/cli": "^0.15.1",
+        "@types/node": "^26.0.0",
+        "astro-icon": "^1.2.0",
+        "prettier": "^3.9.10",
+        "prettier-plugin-astro": "^1.1.2",
+        "typescript": "^5.9.3"
+    }
+}

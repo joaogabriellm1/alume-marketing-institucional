@@ -1,0 +1,12 @@
+---
+import { getHighlightRanges, splitHighlightedText, type TextAccent } from '@/utils/textHighlights';
+
+interface Props {
+    text: string;
+    accent: TextAccent;
+}
+const { text, accent } = Astro.props;
+const parts = splitHighlightedText(text, getHighlightRanges(text, accent));
+---
+
+{parts.map((part) => (part.highlighted ? <em>{part.text}</em> : part.text))}

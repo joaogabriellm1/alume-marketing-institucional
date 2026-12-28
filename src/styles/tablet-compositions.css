@@ -1,0 +1,309 @@
+/* Keep copy in its own reading area while artwork remains part of the background. */
+@media (min-width: 721px) and (max-width: 1366px) {
+    .brand-page.brand-page .service-band.service-band[data-service],
+    .brand-page.brand-page .service-intro,
+    .brand-page.brand-page .service-audience,
+    .brand-page.brand-page .service-method {
+        min-height: 440px;
+    }
+    .brand-page.brand-page .service-band__inner {
+        padding-block: 64px;
+    }
+    .brand-page.brand-page .service-intro,
+    .brand-page.brand-page .service-audience,
+    .brand-page.brand-page .service-method {
+        padding-block: 64px;
+    }
+    .brand-page.brand-page .service-band.service-band[data-service] .service-band__media img,
+    .brand-page.brand-page .service-intro img,
+    .brand-page.brand-page .service-method img {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: right center;
+    }
+    .brand-page.brand-page .service-audience img {
+        inset: 0 0 0 auto;
+        width: 60%;
+        height: 100%;
+        object-fit: contain;
+        object-position: right bottom;
+    }
+    .brand-page.brand-page .service-band__copy,
+    .brand-page.brand-page .service-intro__grid > div:not(.service-visual),
+    .brand-page.brand-page .service-audience__grid > div:not(.service-visual),
+    .brand-page.brand-page .service-method__grid > div:not(.service-visual) {
+        position: relative;
+        z-index: 1;
+        max-width: 46%;
+    }
+    .brand-page.brand-page .service-band__copy h2,
+    .brand-page.brand-page .service-intro .brand-title,
+    .brand-page.brand-page .service-audience .brand-title,
+    .brand-page.brand-page .service-method .brand-title {
+        font-size: clamp(44px, 4.6vw, 62px);
+    }
+    .brand-page.brand-page .service-band__copy > p:not(.brand-kicker),
+    .brand-page.brand-page .service-intro p:not(.brand-kicker),
+    .brand-page.brand-page .service-audience p:not(.brand-kicker),
+    .brand-page.brand-page .service-method p:not(.brand-kicker) {
+        font-size: 18px;
+    }
+    .brand-page.brand-page .service-band {
+        --tablet-surface: #faf8f5;
+    }
+    .brand-page.brand-page .service-intro,
+    .brand-page.brand-page .service-audience {
+        --tablet-surface: #f7f6f5;
+    }
+    .brand-page.brand-page .service-band--dark,
+    .brand-page.brand-page .service-method {
+        --tablet-surface: #100e0c;
+    }
+    .brand-page.brand-page .service-band::after,
+    .brand-page.brand-page .service-intro::after,
+    .brand-page.brand-page .service-audience::after,
+    .brand-page.brand-page .service-method::after {
+        position: absolute;
+        z-index: 0;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(90deg, var(--tablet-surface) 32%, transparent 52%);
+        content: '';
+    }
+    .brand-page.brand-page .service-band__media::after {
+        content: none;
+    }
+    .brand-page.brand-page .service-intro::after,
+    .brand-page.brand-page .service-audience::after,
+    .brand-page.brand-page .service-method::after {
+        background: linear-gradient(90deg, var(--tablet-surface) 40%, transparent 66%);
+    }
+    .brand-page.brand-page .service-intro img,
+    .brand-page.brand-page .service-audience img,
+    .brand-page.brand-page .service-method img {
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+    .brand-page.brand-page .service-band--dark .service-band__media img {
+        opacity: 0.8;
+    }
+    .brand-page.brand-page .services-callout.services-callout,
+    .brand-page.brand-page .case-callout.case-callout,
+    .brand-page.brand-page .blog-callout.blog-callout {
+        min-height: 440px;
+        padding: 36px;
+        border-radius: 30px;
+    }
+    .brand-page.brand-page .services-callout.services-callout > div,
+    .brand-page.brand-page .case-callout.case-callout > div,
+    .brand-page.brand-page .blog-callout.blog-callout > div {
+        position: relative;
+        z-index: 1;
+        max-width: 48%;
+    }
+    .brand-page.brand-page .services-callout.services-callout h2,
+    .brand-page.brand-page .case-callout.case-callout h2,
+    .brand-page.brand-page .blog-callout.blog-callout h2 {
+        font-size: clamp(48px, 4.6vw, 62px);
+    }
+    .brand-page.brand-page .services-callout.services-callout p,
+    .brand-page.brand-page .case-callout.case-callout p,
+    .brand-page.brand-page .blog-callout.blog-callout p {
+        margin-block: 24px;
+        font-size: 18px;
+        line-height: 1.4;
+    }
+    .brand-page.brand-page .services-callout.services-callout::before,
+    .brand-page.brand-page .case-callout.case-callout::before {
+        position: absolute;
+        z-index: 0;
+        inset: 0;
+        pointer-events: none;
+        content: '';
+        background: linear-gradient(90deg, var(--callout-surface) 38%, transparent 72%);
+    }
+    .brand-page.brand-page .services-callout {
+        --callout-surface: #fcebe1;
+    }
+    .brand-page.brand-page .case-callout {
+        --callout-surface: #faf6f1;
+    }
+    .brand-page.brand-page .blog-callout.blog-callout::after {
+        background: linear-gradient(90deg, #100e0c 35%, #100e0ce6 48%, transparent 76%);
+    }
+    .brand-page.brand-page .service-cta.service-cta {
+        aspect-ratio: auto;
+        min-height: 440px;
+        padding: 36px;
+        column-gap: 24px;
+    }
+    .brand-page.brand-page .service-cta.service-cta h2 {
+        font-size: clamp(48px, 4.6vw, 62px);
+    }
+    .home-page .contact .contact__inner {
+        width: 45%;
+        margin-right: 5%;
+        margin-left: auto;
+        padding-block: 40px;
+    }
+    .home-page .contact::after {
+        background: linear-gradient(90deg, transparent 22%, #080706e6 52%, #080706 75%);
+    }
+    .home-page .impact__inner h2,
+    .home-page .impact__inner p {
+        max-width: 48%;
+    }
+    .home-page .impact__inner h2,
+    .home-page .contact h2 {
+        font-size: clamp(48px, 4.6vw, 62px);
+    }
+    .home-page .impact__inner p,
+    .home-page .contact__inner p {
+        font-size: 18px;
+    }
+}
+
+@media (min-width: 901px) and (max-width: 1366px) {
+    .site-header.site-header--hero .site-header__cta {
+        background: var(--color-brand-accent-text);
+    }
+}
+
+@media (min-width: 721px) and (max-width: 1366px) {
+    .home-page .hero.hero,
+    .brand-page .brand-hero.brand-hero,
+    .brand-page .blog-hero.blog-hero {
+        height: 100svh;
+        min-height: 620px;
+        padding: 0;
+        background: #010102;
+    }
+    .site-header.site-header--hero .site-header__nav {
+        width: 90%;
+    }
+    .home-page .hero .hero__content,
+    .brand-page .brand-hero .brand-hero__inner,
+    .brand-page .blog-hero .blog-hero__copy {
+        width: 90%;
+        height: 100%;
+        margin-inline: auto;
+        padding-block: 110px 120px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+    }
+    .home-page .hero > picture,
+    .brand-page .brand-hero > picture,
+    .brand-page .blog-hero .blog-hero__artwork {
+        position: absolute;
+        z-index: -2;
+        inset: 0;
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+    .home-page .hero .hero__image,
+    .brand-page .brand-hero .brand-hero__image,
+    .brand-page .blog-hero .blog-hero__image {
+        inset: 0 0 0 auto;
+        width: 76%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 65% center;
+    }
+    .home-page .hero .hero__shade,
+    .brand-page .brand-hero .brand-hero__shade,
+    .brand-page .blog-hero.blog-hero::after {
+        background: linear-gradient(
+            90deg,
+            #010102 25%,
+            #010102e6 38%,
+            #01010266 53%,
+            transparent 72%
+        );
+    }
+    .home-page .hero h1,
+    .brand-page .brand-hero h1,
+    .brand-page .blog-hero h1 {
+        max-width: 50%;
+        font-size: min(clamp(56px, 6.2vw, 80px), 10svh);
+        line-height: 1;
+    }
+    .home-page .hero .hero__copy,
+    .brand-page .brand-hero .brand-hero__description,
+    .brand-page .blog-hero .blog-hero__copy > p {
+        max-width: 43%;
+        margin-block: 24px;
+        font-size: 18px;
+        line-height: 1.4;
+    }
+    .home-page .hero .hero__actions {
+        max-width: 50%;
+        gap: 16px;
+    }
+    .home-page .hero .hero__proof {
+        display: flex;
+        right: 5%;
+        bottom: 24px;
+        width: 260px;
+        padding: 20px;
+        gap: 14px;
+    }
+    .home-page .hero .hero__proof strong {
+        font-size: 22px;
+    }
+    .home-page .hero .hero__proof small {
+        margin-top: 10px;
+        font-size: 16px;
+    }
+    .home-page .hero .scroll-cue,
+    .brand-page .brand-hero .brand-hero__scroll,
+    .brand-page .blog-hero .blog-hero__scroll {
+        left: 5%;
+        bottom: 24px;
+    }
+}
+
+@media (min-width: 721px) and (max-width: 1366px) and (orientation: portrait) {
+    .home-page .hero .hero__content,
+    .brand-page .brand-hero .brand-hero__inner,
+    .brand-page .blog-hero .blog-hero__copy {
+        justify-content: flex-start;
+        padding-top: 120px;
+    }
+    .home-page .hero h1,
+    .brand-page .brand-hero h1,
+    .brand-page .blog-hero h1 {
+        max-width: 90%;
+        font-size: clamp(60px, 7.8vw, 80px);
+    }
+    .home-page .hero .hero__copy,
+    .brand-page .brand-hero .brand-hero__description,
+    .brand-page .blog-hero .blog-hero__copy > p {
+        max-width: 75%;
+    }
+    .home-page .hero .hero__actions {
+        max-width: 90%;
+    }
+    .home-page .hero .hero__image,
+    .brand-page .brand-hero .brand-hero__image,
+    .brand-page .blog-hero .blog-hero__image {
+        inset: auto 0 0;
+        width: 100%;
+        height: 64%;
+        object-position: 65% center;
+    }
+    .home-page .hero .hero__shade,
+    .brand-page .brand-hero .brand-hero__shade,
+    .brand-page .blog-hero.blog-hero::after {
+        background: linear-gradient(
+            180deg,
+            #010102 31%,
+            #010102e6 43%,
+            #01010266 56%,
+            transparent 72%
+        );
+    }
+}

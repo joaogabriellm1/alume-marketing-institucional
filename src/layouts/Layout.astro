@@ -1,0 +1,53 @@
+---
+import '@/styles/global.css';
+
+import BaseHead from '@/components/seo/BaseHead.astro';
+import type { Props as BaseHeadProps } from '@/components/seo/BaseHead.astro';
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
+import { Font } from 'astro:assets';
+
+export interface Props extends BaseHeadProps {
+    header?: boolean;
+    footer?: boolean;
+}
+
+const { header = true, footer = true, ...headProps } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <BaseHead {...headProps} />
+        <script is:inline>
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.documentElement.classList.add('reveal-boot');
+                setTimeout(() => document.documentElement.classList.remove('reveal-boot'), 1200);
+            }
+        </script>
+        <style is:global>
+            @media (prefers-reduced-motion: no-preference) {
+                .reveal-boot :is(.hero, .brand-hero, .blog-hero) :is(h1, p),
+                .reveal-boot :is(.hero__image, .brand-hero__image, .blog-hero__image) {
+                    opacity: 0;
+                }
+            }
+        </style>
+        <slot name="head" />
+        <Font cssVariable="--font-din-body" preload />
+        <Font cssVariable="--font-atkinson-body" />
+        <Font cssVariable="--font-jetbrains-mono" />
+        <Font cssVariable="--font-display" preload />
+    </head>
+    <body class="min-h-screen bg-zinc-50 text-zinc-950 antialiased">
+        {header && <Header />}
+        {header && <slot name="header" />}
+        <main class="min-h-[calc(100vh-8rem)]">
+            <slot />
+        </main>
+        {footer ? <Footer /> : <slot name="footer" />}
+    </body>
+    <script>
+        import '@/scripts/reveal';
+    </script>
+</html>

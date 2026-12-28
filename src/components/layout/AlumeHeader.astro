@@ -1,0 +1,430 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import logo from '@/assets/images/alume/alume-logo-light.png';
+
+interface Props {
+    compact?: boolean;
+    home?: boolean;
+}
+const { compact = false, home = false } = Astro.props;
+const currentPath = Astro.url.pathname;
+const links = [
+    { name: 'A Agência', href: '/a-agencia/', active: currentPath.startsWith('/a-agencia/') },
+    { name: 'Serviços', href: '/servicos/', active: currentPath.startsWith('/servicos/') },
+    { name: 'Cases', href: '/cases/', active: currentPath.startsWith('/cases/') },
+    { name: 'Contato', href: '/contato/', active: currentPath.startsWith('/contato/') },
+];
+---
+
+<header class:list={['site-header', compact && 'site-header--hero', home && 'site-header--home']}>
+    <nav class="site-header__nav" aria-label="Navegação principal">
+        <a class="site-header__brand" href="/" aria-label="ALUME Marketing, página inicial">
+            <Image
+                quality={90}
+                src={logo}
+                alt="ALUME Marketing"
+                format="png"
+                densities={[1, 2, 3]}
+                width={158}
+                height={56}
+            />
+        </a>
+        <div class="site-header__links">
+            {links.map((link) => (
+                <a
+                    href={link.href}
+                    class:list={{ 'is-active': link.active }}
+                    aria-current={link.active ? 'page' : undefined}
+                >
+                    {link.name}
+                </a>
+            ))}
+        </div>
+        <a class="site-header__cta" href="/trabalhe-conosco/">
+            Trabalhe Conosco <Icon name="lucide:chevron-right" aria-hidden="true" />
+        </a>
+        <details class="site-header__mobile">
+            <summary aria-label="Menu principal">
+                <span></span>
+                <span></span>
+                <span></span>
+            </summary>
+            <div class="site-header__panel">
+                <a
+                    class="site-header__panel-brand"
+                    href="/"
+                    aria-label="ALUME Marketing, página inicial"
+                >
+                    <Image quality={90} src={logo} alt="ALUME Marketing" width={158} height={56} />
+                </a>
+                {links.map((link) => (
+                    <a
+                        href={link.href}
+                        class:list={{ 'is-active': link.active }}
+                        aria-current={link.active ? 'page' : undefined}
+                    >
+                        {link.name}
+                    </a>
+                ))}
+                <a class="site-header__panel-cta" href="/trabalhe-conosco/">
+                    Trabalhe Conosco <Icon name="lucide:chevron-right" aria-hidden="true" />
+                </a>
+            </div>
+        </details>
+    </nav>
+</header>
+
+<script>
+    document.querySelectorAll<HTMLDetailsElement>('.site-header__mobile').forEach((menu) => {
+        const summary = menu.querySelector('summary');
+        const panel = menu.querySelector<HTMLElement>('.site-header__panel');
+        if (!summary || !panel) return;
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+        let expanded = menu.open;
+        let animation: Animation | undefined;
+        menu.dataset.expanded = String(expanded);
+
+        const setExpanded = (next: boolean) => {
+            const start = menu.open
+                ? {
+                      opacity: getComputedStyle(panel).opacity,
+                      transform: getComputedStyle(panel).transform,
+                  }
+                : { opacity: '0', transform: 'translateY(-12px)' };
+            animation?.cancel();
+            animation = undefined;
+            expanded = next;
+            menu.dataset.expanded = String(next);
+            if (reducedMotion.matches) {
+                menu.open = next;
+                return;
+            }
+            menu.open = true;
+            animation = panel.animate(
+                [
+                    start,
+                    {
+                        opacity: next ? '1' : '0',
+                        transform: next ? 'translateY(0)' : 'translateY(-12px)',
+                    },
+                ],
+                { duration: next ? 440 : 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+            );
+            animation.onfinish = () => {
+                menu.open = expanded;
+                animation = undefined;
+            };
+        };
+
+        summary.addEventListener('click', (event) => {
+            event.preventDefault();
+            setExpanded(!expanded);
+        });
+        menu.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && expanded) {
+                setExpanded(false);
+                summary.focus();
+            }
+        });
+        reducedMotion.addEventListener('change', () => {
+            if (reducedMotion.matches) animation?.finish();
+        });
+    });
+</script>
+
+<style>
+    .site-header {
+        position: relative;
+        z-index: 5;
+        width: 100%;
+        color: white;
+        background: #14100e;
+    }
+    .site-header--hero {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        left: 0;
+        background: transparent;
+    }
+    .site-header__nav {
+        width: 83.33%;
+        max-width: 1440px;
+        min-height: 82px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+    }
+    .site-header__brand {
+        display: flex;
+        flex: none;
+    }
+    .site-header__brand img {
+        width: 158px;
+        height: auto;
+    }
+    .site-header__links {
+        display: flex;
+        align-items: center;
+        gap: clamp(20px, 3vw, 52px);
+    }
+    .site-header a {
+        text-decoration: none;
+    }
+    .site-header__links a {
+        font-weight: 600;
+        color: white;
+        font-size: 24px;
+        transition: color var(--motion-hover) var(--motion-ease);
+    }
+    .site-header__links a:hover,
+    .site-header__links a:focus-visible {
+        color: #f17b5a;
+    }
+    .site-header__cta,
+    .site-header__panel-cta {
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 0 30px;
+        border-radius: 99px;
+        background: #e35b37;
+        color: white;
+        font-size: 22px;
+        white-space: nowrap;
+    }
+    .site-header__cta {
+        height: 56px;
+    }
+    .site-header__cta :global(svg),
+    .site-header__panel-cta :global(svg) {
+        width: 17px;
+        height: 17px;
+    }
+    .site-header__mobile {
+        display: none;
+    }
+    .site-header__mobile summary {
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        min-width: 44px;
+        min-height: 44px;
+        list-style: none;
+        cursor: pointer;
+    }
+    .site-header__mobile summary::-webkit-details-marker {
+        display: none;
+    }
+    .site-header__mobile summary span {
+        display: block;
+        width: 22px;
+        height: 3px;
+        margin: 3px 0;
+        border-radius: 4px;
+        background: #e35b37;
+    }
+    .site-header__panel {
+        position: absolute;
+        top: calc(100% - 4px);
+        right: 5%;
+        left: 5%;
+        display: grid;
+        gap: 2px;
+        padding: 12px;
+        background: #171210;
+        border: 1px solid #ffffff22;
+        border-radius: 10px;
+        box-shadow: 0 16px 30px #0005;
+    }
+    .site-header__panel-brand {
+        display: none;
+    }
+    .site-header__panel > a:not(.site-header__panel-cta):not(.site-header__panel-brand) {
+        padding: 13px;
+        color: white;
+    }
+    .site-header__panel-cta {
+        justify-content: center;
+    }
+    .site-header a:focus-visible,
+    .site-header summary:focus-visible {
+        outline: 3px solid #e35b37;
+        outline-offset: 4px;
+    }
+    .site-header--hero .site-header__nav {
+        min-height: 97px;
+        padding-top: 26px;
+        align-items: flex-start;
+    }
+    .site-header--hero .site-header__brand img {
+        width: 158px;
+    }
+    @media (max-width: 1200px) and (min-width: 721px) {
+        .site-header__links {
+            gap: 22px;
+        }
+        .site-header__links a {
+            font-size: 19px;
+        }
+        .site-header__cta {
+            height: 58px;
+            padding: 0 20px;
+            font-size: 18px;
+        }
+    }
+    @media (max-width: 1050px) and (min-width: 721px) {
+        .site-header__nav {
+            width: 90%;
+        }
+        .site-header__links {
+            gap: 17px;
+        }
+        .site-header__links a {
+            font-size: 16px;
+        }
+        .site-header__brand img {
+            width: 125px;
+        }
+        .site-header__cta {
+            height: 48px;
+            padding: 0 16px;
+            font-size: 14px;
+        }
+    }
+    @media (max-width: 1100px) {
+        .site-header__nav {
+            width: 92%;
+            min-height: 61px;
+        }
+        .site-header--hero .site-header__nav {
+            min-height: 61px;
+            padding-top: 0;
+            align-items: center;
+        }
+        .site-header__brand img,
+        .site-header--hero .site-header__brand img {
+            width: 84px;
+        }
+        .site-header__links,
+        .site-header__cta {
+            display: none;
+        }
+        .site-header__mobile {
+            display: block;
+            flex: none;
+            margin-right: -11px;
+        }
+        .site-header__mobile summary {
+            position: relative;
+            z-index: 13;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            row-gap: 1px;
+        }
+        .site-header__mobile summary span {
+            margin: 0;
+            transition:
+                transform var(--motion-panel) var(--motion-ease),
+                opacity var(--motion-panel) var(--motion-ease);
+        }
+        .site-header__panel {
+            z-index: 12;
+            top: 0;
+            right: 0;
+            left: 0;
+            width: 100%;
+            min-height: min(433px, 100svh);
+            max-height: 100svh;
+            overflow-y: auto;
+            gap: 0;
+            padding: 41px 15px 25px;
+            border: 0;
+            border-radius: 0;
+            background: #010102;
+            box-shadow: none;
+        }
+        .site-header__panel-brand {
+            display: flex;
+            width: 158px;
+            height: 56px;
+            margin-bottom: 0;
+        }
+        .site-header__panel-brand img {
+            width: 158px;
+            height: 56px;
+            object-fit: contain;
+        }
+        .site-header__panel > a:not(.site-header__panel-brand):not(.site-header__panel-cta) {
+            display: flex;
+            align-items: center;
+            height: 50px;
+            padding: 0 10px;
+            color: #fff;
+            font-size: 24px;
+        }
+        .site-header__panel-cta {
+            justify-content: flex-start;
+            width: 172px;
+            height: 40px;
+            margin-top: 0;
+            padding: 0 14px;
+            font-size: 16px;
+        }
+        .site-header__panel-cta :global(svg) {
+            width: 6px;
+            height: 14px;
+        }
+        .site-header__mobile[data-expanded='true'] summary span:nth-child(1),
+        .site-header__mobile[open]:not([data-expanded]) summary span:nth-child(1) {
+            transform: translateY(4px) rotate(45deg);
+        }
+        .site-header__mobile[data-expanded='true'] summary span:nth-child(2),
+        .site-header__mobile[open]:not([data-expanded]) summary span:nth-child(2) {
+            opacity: 0;
+        }
+        .site-header__mobile[data-expanded='true'] summary span:nth-child(3),
+        .site-header__mobile[open]:not([data-expanded]) summary span:nth-child(3) {
+            transform: translateY(-4px) rotate(-45deg);
+        }
+    }
+    .site-header a.is-active {
+        text-decoration: underline;
+        text-decoration-color: #e35b37;
+        text-underline-offset: 8px;
+    }
+</style>
+
+<style>
+    @media (min-width: 1101px) {
+        .site-header--hero .site-header__nav {
+            width: 75%;
+            max-width: 1440px;
+            min-height: 97px;
+            padding-top: 26px;
+            align-items: flex-start;
+        }
+        .site-header--hero .site-header__brand img {
+            width: clamp(120px, 8.23vw, 158px);
+        }
+        .site-header--hero .site-header__links {
+            gap: clamp(20px, 2.7vw, 52px);
+            padding-top: 8px;
+        }
+        .site-header--hero .site-header__links a {
+            font-size: clamp(17px, 1.25vw, 24px);
+        }
+        .site-header--hero .site-header__cta {
+            height: clamp(54px, 3.7vw, 71px);
+            padding: 0 clamp(20px, 1.56vw, 30px);
+            gap: 16px;
+            font-size: clamp(17px, 1.25vw, 24px);
+        }
+    }
+</style>

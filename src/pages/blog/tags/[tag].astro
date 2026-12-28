@@ -1,0 +1,20 @@
+---
+import type { TagArchive } from "@/utils/blog";
+import PostListingPage from "@/components/blog/listing/PostListingPage.astro";
+import { getPublishedPosts, getTagArchives } from "@/utils/blog";
+
+export async function getStaticPaths() {
+  return [];
+}
+
+const { tag } = Astro.props as { tag: TagArchive };
+---
+
+<PostListingPage
+  title={tag.name}
+  description={`Posts marcados com a tag ${tag.name}.`}
+  heading={`Tag: ${tag.name}`}
+  intro={`${tag.posts.length} post${tag.posts.length === 1 ? "" : "s"} encontrado${tag.posts.length === 1 ? "" : "s"}`}
+  activeTag={tag.name}
+  posts={tag.posts}
+/>
